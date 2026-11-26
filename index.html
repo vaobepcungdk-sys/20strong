@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>20 Strong — Solar Sentinels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070708; --bg2:#0c0c0e; --panel:#121215; --panel2:#17171b; --card:#101013;
+  --line:#2b2b31; --line-red:#7c1f1c;
+  --ink:#f2f0e9; --muted:#a9a69c; --faint:#6f6d66;
+  --red:#e5322d; --red-dk:#8f1d1a; --gold:#d9a441; --gold-lt:#f0c569;
+  --cyan:#3ec6e8; --heart:#e5322d; --flag:#3f8fe0; --rec:#58b947;
+  --d-yellow:#eec93a; --d-green:#5cb84a; --d-blue:#2f7fd0; --d-purple:#8e44ad; --d-red:#d42b25;
+  color-scheme:dark;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;line-height:1.55;}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem;}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px 40px;}
+h1,h2,h3{line-height:1.15;margin:0;}
+.hidden{display:none !important;}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;font-size:15px;padding:10px 18px;border-radius:6px;min-height:44px;transition:transform .08s, background .15s, border-color .15s;}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none;}
+.btn-gold{background:var(--gold);border-color:#8a6420;color:#161006;}
+.btn-gold:hover{background:var(--gold-lt);}
+.btn-red{background:var(--red-dk);border-color:#c33;color:#fff;}
+.btn-red:hover{background:var(--red);}
+.btn-ghost{background:transparent;}
+.btn-big{font-size:17px;padding:13px 22px;width:100%;}
+.btn-sm{min-height:38px;padding:7px 13px;font-size:13.5px;}
+
+/* ---------- Home ---------- */
+.home-hero{display:grid;grid-template-columns:1fr;gap:0;border-bottom:3px solid var(--gold);background:#000;}
+@media(min-width:760px){.home-hero{grid-template-columns:340px 1fr;}}
+.home-art{position:relative;min-height:300px;overflow:hidden;}
+.home-art img{width:100%;height:100%;object-fit:cover;object-position:top center;position:absolute;inset:0;}
+.home-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#000 100%),linear-gradient(0deg,#000 0%,transparent 35%);}
+@media(max-width:759px){.home-art{height:300px;}.home-art::after{background:linear-gradient(0deg,#000 2%,transparent 45%);}}
+.home-head{padding:26px 20px 24px;display:flex;flex-direction:column;justify-content:center;background:#000;}
+.logo-badge{display:inline-block;align-self:flex-start;border:2px solid var(--gold);color:var(--gold);font-weight:900;letter-spacing:.14em;padding:4px 10px;font-size:12px;margin-bottom:12px;}
+.game-title{font-size:clamp(44px,9vw,72px);font-weight:900;font-style:italic;letter-spacing:.01em;color:var(--ink);text-transform:uppercase;}
+.game-title .num{color:var(--gold);}
+.game-sub{font-size:clamp(17px,3.4vw,24px);font-weight:800;letter-spacing:.28em;color:var(--red);text-transform:uppercase;margin-top:2px;}
+.home-desc{color:var(--muted);max-width:52ch;margin:14px 0 0;}
+.home-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px;max-width:430px;}
+.home-note{font-size:12.5px;color:var(--faint);margin-top:14px;}
+.dice-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;align-items:center;}
+.dice-strip .lbl{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:2px;}
+
+/* ---------- Dice ---------- */
+.die{width:44px;height:44px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#fff;position:relative;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28), inset 0 3px 0 rgba(255,255,255,.35), 0 2px 5px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.45);user-select:none;}
+.die.small{width:34px;height:34px;font-size:17px;border-radius:7px;}
+.die.y{background:var(--d-yellow);color:#5c4300;text-shadow:none;}
+.die.g{background:var(--d-green);}
+.die.b{background:var(--d-blue);}
+.die.p{background:var(--d-purple);}
+.die.r{background:var(--d-red);}
+.die.stat{background:#e9e7e2;color:#22252a;text-shadow:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15), inset 0 3px 0 #fff, 0 2px 5px rgba(0,0,0,.5);}
+.die.stat .n{font-size:19px;font-weight:900;}
+.die.stat small{position:absolute;bottom:1px;right:4px;font-size:10px;font-weight:900;}
+.die.miss{filter:grayscale(.55) brightness(.62);}
+.die.sel{outline:3px solid #fff;outline-offset:1px;transform:translateY(-4px);}
+.die.used{opacity:.28;filter:grayscale(.7);}
+.die.rolling{animation:shake .45s ease-in-out;}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-13deg) translateY(-5px)}45%{transform:rotate(11deg)}70%{transform:rotate(-7deg) translateY(-3px)}}
+button.diebtn{background:none;border:none;padding:3px;margin:0;min-height:0;border-radius:10px;}
+button.diebtn:focus-visible{outline:2px solid var(--gold);}
+
+/* ---------- Panels & layout ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;}
+.sec-title{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line);}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 0 4px;flex-wrap:wrap;}
+.topbar .brand{font-weight:900;font-style:italic;font-size:19px;letter-spacing:.02em;}
+.topbar .brand .num{color:var(--gold);}
+.topbar .sp{flex:1;}
+
+/* hero select */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px;}
+@media(min-width:760px){.hero-grid{grid-template-columns:repeat(3,1fr);}}
+.hero-card{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;text-align:left;padding:0;color:var(--ink);width:100%;}
+.hero-card.sel{border-color:var(--gold);}
+.hero-card .art{height:190px;overflow:hidden;position:relative;}
+.hero-card .art img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.hero-card .body{padding:12px 14px 14px;}
+.hero-card h3{font-size:19px;font-weight:900;}
+.hero-card .cls{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+.hero-card p{color:var(--muted);font-size:13.5px;margin:8px 0 0;}
+.stat-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.stat-chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:13px;font-weight:700;}
+.stat-chip .ic{font-size:15px;}
+.ic-heart{color:var(--heart);} .ic-flag{color:var(--flag);} .ic-rec{color:var(--rec);}
+
+/* ---------- Game board ---------- */
+.hintbar{background:#191408;border:1px solid #6b5518;border-left:5px solid var(--gold);border-radius:8px;padding:11px 14px;margin:12px 0;font-size:14.5px;}
+.hintbar b{color:var(--gold-lt);}
+.hintbar .step-tag{display:inline-block;background:var(--gold);color:#161006;font-weight:900;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:4px;margin-right:8px;text-transform:uppercase;vertical-align:2px;}
+.board{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:900px){.board{grid-template-columns:308px 1fr;align-items:start;}}
+.hero-panel .art{height:210px;border-radius:8px;overflow:hidden;margin-bottom:10px;position:relative;}
+.hero-panel .art img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.hero-panel h3{font-size:20px;font-weight:900;}
+.big-stats{display:flex;gap:8px;margin:12px 0;}
+.big-stat{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 6px;text-align:center;}
+.big-stat .die{margin-bottom:4px;}
+.big-stat .v{font-size:21px;font-weight:900;display:block;line-height:1;}
+.big-stat .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.pool-dice{display:flex;flex-wrap:wrap;gap:2px;min-height:40px;}
+.pool-counts{font-size:12.5px;color:var(--muted);margin-top:6px;}
+.dial-row{display:flex;align-items:center;gap:12px;margin-top:12px;}
+.dial{width:64px;height:64px;border-radius:50%;flex:none;background:radial-gradient(circle at 50% 50%, #1c1c20 58%, #000 60%), conic-gradient(var(--gold) 0 6deg,#333 6deg 12deg,var(--gold) 12deg 18deg,#333 18deg 24deg,var(--gold) 24deg 30deg,#333 30deg 36deg,var(--gold) 36deg 42deg,#333 42deg 48deg,var(--gold) 48deg 54deg,#333 54deg 60deg,var(--gold) 60deg 66deg,#333 66deg 72deg,var(--gold) 72deg 78deg,#333 78deg 84deg,var(--gold) 84deg 90deg,#333 90deg 96deg,var(--gold) 96deg 102deg,#333 102deg 108deg,var(--gold) 108deg 114deg,#333 114deg 120deg,var(--gold) 120deg 126deg,#333 126deg 132deg,var(--gold) 132deg 138deg,#333 138deg 144deg,var(--gold) 144deg 150deg,#333 150deg 156deg,var(--gold) 156deg 162deg,#333 162deg 168deg,var(--gold) 168deg 174deg,#333 174deg 180deg,var(--gold) 180deg 186deg,#333 186deg 192deg,var(--gold) 192deg 198deg,#333 198deg 204deg,var(--gold) 204deg 210deg,#333 210deg 216deg,var(--gold) 216deg 222deg,#333 222deg 228deg,var(--gold) 228deg 234deg,#333 234deg 240deg,var(--gold) 240deg 246deg,#333 246deg 252deg,var(--gold) 252deg 258deg,#333 258deg 264deg,var(--gold) 264deg 270deg,#333 270deg 276deg,var(--gold) 276deg 282deg,#333 282deg 288deg,var(--gold) 288deg 294deg,#333 294deg 300deg,var(--gold) 300deg 306deg,#333 306deg 312deg,var(--gold) 312deg 318deg,#333 318deg 324deg,var(--gold) 324deg 330deg,#333 330deg 336deg,var(--gold) 336deg 342deg,#333 342deg 348deg,var(--gold) 348deg 354deg,#333 354deg 360deg);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;}
+.dial .dv{background:#000;border-radius:50%;width:42px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;}
+.dial .dv b{font-size:17px;color:var(--gold-lt);}
+.dial .dv span{font-size:8.5px;color:var(--muted);letter-spacing:.1em;font-weight:800;}
+.dial-txt{font-size:13px;color:var(--muted);}
+.dial-txt b{color:var(--ink);}
+.logbox{background:#0a0a0c;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--muted);max-height:150px;overflow:auto;margin-top:12px;}
+.logbox div{padding:2px 0;border-bottom:1px dashed #1d1d21;}
+.logbox div:last-child{border-bottom:none;}
+.logbox .good{color:#8fd07e;} .logbox .bad{color:#ff8a84;} .logbox .gold{color:var(--gold-lt);}
+
+/* enemy cards */
+.active-zone,.stacks-zone{display:flex;flex-direction:column;gap:10px;}
+.ecard{background:#0b0b0d;border:1.5px solid #3a3a41;border-radius:10px;overflow:hidden;text-align:left;color:var(--ink);width:100%;padding:0;position:relative;}
+.ecard.mandatory{border-color:var(--red);box-shadow:0 0 0 1px var(--red-dk), 0 0 18px rgba(229,50,45,.22);}
+.ecard.boss-card{border-color:var(--gold);box-shadow:0 0 0 1px #8a6420, 0 0 22px rgba(217,164,65,.25);}
+.ecard.defeated{opacity:.45;filter:grayscale(.6);}
+.ecard.targetable{cursor:pointer;}
+.ecard.targetable:hover{border-color:var(--gold);}
+.ecard .eart{height:104px;position:relative;overflow:hidden;background:#000;}
+.ecard .eart img{width:100%;height:100%;object-fit:cover;}
+.ecard .eart::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0d 4%,transparent 55%);}
+.ecard .ebody{padding:9px 12px 11px;}
+.ecard .ename{font-weight:900;font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.lvl{background:var(--gold);color:#161006;font-size:11px;font-weight:900;padding:2px 7px;border-radius:4px;letter-spacing:.05em;}
+.lvl.boss{background:var(--red);color:#fff;}
+.tag-mand{background:var(--red);color:#fff;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:4px;letter-spacing:.06em;}
+.ecard .eff{font-size:13px;color:#d8c9a3;margin-top:3px;}
+.ecard .rew{font-size:13px;color:#9fd68f;margin-top:2px;}
+.diamonds{display:flex;gap:5px;margin-top:9px;align-items:center;flex-wrap:wrap;}
+.dia{width:21px;height:21px;background:var(--red-dk);border:1.5px solid #ff6b64;transform:rotate(45deg);border-radius:4px;flex:none;position:relative;}
+.dia.filled{background:#3d3d44;border-color:#55555e;}
+.dia span{transform:rotate(-45deg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;}
+.dmg-badge{margin-left:auto;font-size:13px;font-weight:800;color:#ffb3ae;display:inline-flex;gap:5px;align-items:center;}
+.hpbar{height:7px;background:#26262b;border-radius:4px;margin-top:8px;overflow:hidden;}
+.hpbar i{display:block;height:100%;background:var(--red);transition:width .3s;}
+.stacks-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:560px){.stacks-row{grid-template-columns:1fr;}}
+.stack .ecard .eart{height:74px;}
+.stack-count{font-size:12px;color:var(--muted);font-weight:700;text-align:center;margin-top:5px;}
+.stack-empty{border:1.5px dashed var(--line);border-radius:10px;padding:22px 10px;text-align:center;color:var(--faint);font-size:13px;font-weight:700;}
+.pulse{animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,164,65,.0)}50%{box-shadow:0 0 0 4px rgba(217,164,65,.35)}}
+.shake{animation:shk .35s;}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;}
+.action-row .btn{flex:1;min-width:150px;}
+.rolled-zone{display:flex;flex-wrap:wrap;gap:2px;min-height:48px;align-items:center;}
+.phase-tag{display:inline-block;background:var(--red-dk);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;}
+.items-row{display:flex;gap:8px;flex-wrap:wrap;}
+.item-chip{background:var(--panel2);border:1px solid var(--gold);color:var(--gold-lt);border-radius:8px;padding:9px 12px;font-weight:700;font-size:13.5px;min-height:44px;}
+.item-chip small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60;}
+.overlay .box{background:var(--panel);border:2px solid var(--gold);border-radius:12px;max-width:520px;width:100%;padding:24px;text-align:center;max-height:88vh;overflow:auto;}
+.overlay h2{font-size:30px;font-weight:900;font-style:italic;}
+.overlay .box p{color:var(--muted);}
+
+/* ---------- Guide ---------- */
+.guide-sec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:12px;}
+.guide-sec h3{font-size:19px;font-weight:900;color:var(--gold-lt);margin-bottom:8px;}
+.guide-sec h4{font-size:15.5px;font-weight:800;margin:14px 0 4px;color:var(--ink);}
+.guide-sec p,.guide-sec li{color:#cfccc2;}
+.guide-sec ul,.guide-sec ol{margin:6px 0;padding-left:22px;}
+.guide-sec li{margin:4px 0;}
+table.dtable{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;}
+table.dtable th,table.dtable td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top;}
+table.dtable th{background:var(--panel2);font-weight:800;}
+table.dtable td{color:#cfccc2;}
+.kbd-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;}
+.kbd-flow .step{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-weight:700;font-size:13.5px;}
+.kbd-flow .arr{color:var(--gold);font-weight:900;}
+.callout{border-left:4px solid var(--red);background:#170d0d;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;color:#e8d9d7;}
+.callout.gold{border-color:var(--gold);background:#171307;color:#eee3c8;}
+
+/* ---------- Tutorial ---------- */
+.tut-frame{border:2px solid var(--gold);border-radius:12px;background:#0d0c08;padding:14px;margin-top:12px;}
+.tut-text{background:#000;border:1px solid #6b5518;border-radius:8px;padding:13px 15px;font-size:15px;}
+.tut-text b{color:var(--gold-lt);}
+.tut-text .who{color:var(--cyan);font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px;}
+.tut-board{margin-top:12px;}
+.tut-progress{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap;}
+.tut-progress i{width:22px;height:6px;border-radius:3px;background:#2c2c31;}
+.tut-progress i.on{background:var(--gold);}
+.tut-progress i.done{background:#7a5c1c;}
+.tut-wrong{color:#ff9d97;font-weight:700;font-size:13.5px;min-height:20px;margin-top:8px;}
+footer{color:var(--faint);font-size:12.5px;text-align:center;padding:22px 10px 6px;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001s !important;transition-duration:.001s !important;}}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="screen-home">
+  <div class="home-hero">
+    <div class="home-art"><img src="img-b.webp" alt="Chiến binh Solar Sentinel cầm giáo plasma, tranh phác thảo đen trắng điểm đỏ và xanh điện" /></div>
+    <div class="home-head">
+      <span class="logo-badge">CHIP THEORY GAMES · BẢN WEB FAN-MADE</span>
+      <h1 class="game-title"><span class="num">20</span> STRONG</h1>
+      <div class="game-sub">Solar Sentinels</div>
+      <p class="home-desc">Game solo 1 người: bạn là chiến binh Solar Sentinel đột kích căn cứ Horde dưới bề mặt Mặt Trăng. Xả 20 xúc xắc một cách khôn ngoan qua 3 chồng thẻ địch, dọn sạch ít nhất 1 chồng rồi hạ Boss — trước khi Máu của bạn chạm đáy.</p>
+      <div class="home-actions">
+        <button class="btn btn-gold btn-big" id="btn-play">▶ Chơi ván mới</button>
+        <button class="btn btn-big" id="btn-tutorial">🎓 Tutorial — học chơi từng bước</button>
+        <button class="btn btn-big" id="btn-guide">📖 Hướng dẫn chơi chi tiết</button>
+      </div>
+      <div class="dice-strip" id="home-dice-strip"></div>
+      <p class="home-note">Chưa biết luật? Cứ bấm <b>Tutorial</b> — game dẫn tay bạn qua ván mẫu đầu tiên, sai là nhắc lại ngay. Toàn bộ luật gốc cũng có trong mục Hướng dẫn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HERO SELECT ================= -->
+<section id="screen-heroes" class="hidden">
+  <div class="wrap">
+    <div class="topbar"><span class="brand"><span class="num">20</span> STRONG</span><span class="sp"></span>
+      <button class="btn btn-ghost btn-sm" data-nav="home">← Màn hình chính</button></div>
+    <h2 style="font-size:26px;font-weight:900;margin-top:10px;">Chọn chiến binh</h2>
+    <p style="color:var(--muted);margin:6px 0 0;">Mỗi chiến binh có 3 chỉ số khởi đầu khác nhau: <b style="color:var(--ink)">Máu</b> (chịu đòn), <b style="color:var(--ink)">Chiến thuật</b> (số lượt đổ xúc xắc mỗi giao tranh + sức chứa vật phẩm) và <b style="color:var(--ink)">Hồi phục</b> (số xúc xắc lấy lại sau mỗi vòng).</p>
+    <div class="hero-grid" id="hero-grid"></div>
+    <div class="action-row"><button class="btn btn-gold btn-big" id="btn-start" disabled>Bắt đầu đột kích →</button></div>
+  </div>
+</section>
+
+<!-- ================= GUIDE ================= -->
+<section id="screen-guide" class="hidden">
+  <div class="wrap">
+    <div class="topbar"><span class="brand"><span class="num">20</span> STRONG</span><span class="sp"></span>
+      <button class="btn btn-ghost btn-sm" data-nav="home">← Màn hình chính</button>
+      <button class="btn btn-gold btn-sm" data-nav="tutorial">🎓 Vào Tutorial</button></div>
+    <h2 style="font-size:27px;font-weight:900;margin-top:10px;">Hướng dẫn chơi 20 Strong: Solar Sentinels</h2>
+    <p style="color:var(--muted);">Đọc 5 phút là chơi được. Nếu muốn nhanh hơn, vào <b style="color:var(--ink)">Tutorial</b> để game dẫn tay qua ván mẫu.</p>
+
+    <div class="guide-sec">
+      <h3>1. Mục tiêu ván chơi</h3>
+      <p>Bạn là một <b>Solar Sentinel</b> — chiến binh dùng vũ khí plasma nạp năng lượng mặt trời — đơn độc đột kích bầy quái côn trùng <b>Horde</b> đang ẩn dưới bề mặt Mặt Trăng.</p>
+      <ul>
+        <li><b>THẮNG:</b> dọn sạch toàn bộ thẻ của <b>ít nhất 1 trong 3 chồng địch</b> để mở cổng Endgame, sau đó <b>hạ gục Boss</b>.</li>
+        <li><b>THUA:</b> chỉ số <b>Máu giảm xuống 0</b> bất cứ lúc nào.</li>
+      </ul>
+      <p>Căng thẳng cốt lõi của game: xúc xắc đã dùng sẽ <b>kiệt sức</b> và chỉ hồi lại từ từ. Xả hết xúc xắc mạnh vào địch yếu đầu game thì đến Boss sẽ tay trắng.</p>
+    </div>
+
+    <div class="guide-sec">
+      <h3>2. Bộ 20 xúc xắc gồm những gì?</h3>
+      <h4>17 xúc xắc chiến đấu (xúc xắc "đổ")</h4>
+      <p>Mỗi xúc xắc có 6 mặt: mặt <b>✦ Hit thường</b> (gây 1 sát thương), mặt <b>✸ Crit</b> (gây 2 sát thương, mỗi xúc xắc chỉ có đúng 1 mặt crit) và mặt <b>○ Trượt</b> (không gây gì). Màu càng "nóng" thì tỉ lệ trúng càng cao — nhưng số lượng xúc xắc mạnh rất ít:</p>
+      <table class="dtable">
+        <tr><th>Màu</th><th>Số lượng</th><th>Mặt trúng / 6</th><th>Sát thương kỳ vọng</th><th>Vai trò</th></tr>
+        <tr><td><span class="die small y">✦</span> Vàng</td><td>4</td><td>2 (1 hit + 1 crit)</td><td>0,5</td><td>Yếu nhất — dùng cho địch nhỏ, giữ của quý lại sau</td></tr>
+        <tr><td><span class="die small g">✦</span> Xanh lá</td><td>4</td><td>3 (2 hit + 1 crit)</td><td>≈0,67</td><td>Tầm trung thấp</td></tr>
+        <tr><td><span class="die small b">✦</span> Xanh dương</td><td>4</td><td>4 (3 hit + 1 crit)</td><td>≈0,83</td><td>Xương sống của đội hình</td></tr>
+        <tr><td><span class="die small p">✦</span> Tím</td><td>4</td><td>5 (4 hit + 1 crit)</td><td>1,0</td><td>Mạnh — để dành cho địch cứng và Boss</td></tr>
+        <tr><td><span class="die small r">✦</span> Đỏ</td><td>1</td><td>6 (5 hit + 1 crit)</td><td>≈1,17</td><td>Không bao giờ trượt! Chỉ có đúng 1 viên — viên đạn vàng</td></tr>
+      </table>
+      <h4>3 xúc xắc chỉ số (xúc xắc trắng — không đổ, chỉ để theo dõi)</h4>
+      <p>Ba viên trắng đặt trên thẻ nhân vật, mặt số hiện tại chính là giá trị chỉ số. Trong bản web, chúng hiển thị ngay trên thẻ chiến binh của bạn:</p>
+      <table class="dtable">
+        <tr><th>Xúc xắc</th><th>Biểu tượng</th><th>Ý nghĩa</th></tr>
+        <tr><td><b>Máu</b></td><td><span style="color:var(--heart);font-size:17px;">♥</span> trái tim đỏ</td><td>Sinh mạng của bạn. Giảm khi địch sống sót đánh trả. Về 0 là thua ngay.</td></tr>
+        <tr><td><b>Chiến thuật</b></td><td><span style="color:var(--flag);font-size:17px;">⚑</span> lá cờ xanh dương</td><td>Số <b>lượt đổ xúc xắc</b> bạn có trong mỗi giao tranh, đồng thời là <b>số vật phẩm tối đa</b> mang theo.</td></tr>
+        <tr><td><b>Hồi phục</b></td><td><span style="color:var(--rec);font-size:17px;">↻</span> mũi tên xanh lá</td><td>Số xúc xắc kiệt sức bạn được <b>lấy lại vào kho</b> ở cuối mỗi vòng.</td></tr>
+      </table>
+      <p>Chỉ số không bao giờ tụt dưới 1 (trừ Máu) và không vượt quá 6. Hạ địch để nhận thưởng tăng chỉ số — đó là cách bạn mạnh dần lên trước khi gặp Boss. Trên bàn thật còn có <b>vòng xoay nguy hiểm (threat dial)</b> đen–vàng; bản web thay bằng vòng đếm vòng chơi ở góc thẻ nhân vật: càng nhiều vòng trôi qua mà chưa mở được Endgame, bạn càng bị bào mòn xúc xắc và Máu.</p>
+    </div>
+
+    <div class="guide-sec">
+      <h3>3. Cách setup một ván</h3>
+      <ol>
+        <li><b>Chọn 1 chiến binh</b> — 3 chỉ số Máu / Chiến thuật / Hồi phục được đặt theo số in trên thẻ.</li>
+        <li><b>Kho xúc xắc:</b> đủ 17 xúc xắc chiến đấu (4 vàng, 4 xanh lá, 4 xanh dương, 4 tím, 1 đỏ) nằm trong kho, sẵn sàng dùng.</li>
+        <li><b>Chồng địch:</b> bộ thẻ địch được xáo và chia thành <b>3 chồng úp mặt</b> (bản web: 7 thẻ/chồng), chỉ thẻ trên cùng của mỗi chồng được nhìn thấy.</li>
+        <li><b>Boss:</b> 1 trong 4 Boss được chọn ngẫu nhiên và úp kín — bạn chỉ biết mặt nó khi Endgame bắt đầu.</li>
+      </ol>
+    </div>
+
+    <div class="guide-sec">
+      <h3>4. Trình tự một vòng chơi</h3>
+      <div class="kbd-flow"><span class="step">① Kích hoạt</span><span class="arr">→</span><span class="step">② Giao tranh (Chiến thuật)</span><span class="arr">→</span><span class="step">③ Giải quyết</span><span class="arr">→</span><span class="step">④ Dọn dẹp &amp; hồi xúc xắc</span></div>
+      <h4>① Kích hoạt — chọn địch để đánh</h4>
+      <ul>
+        <li>Bấm vào <b>thẻ trên cùng của 1 chồng</b> để đưa nó vào khu vực giao tranh.</li>
+        <li>Thẻ có tên viền đỏ là <b>địch BẮT BUỘC</b>: hễ nó nằm trên cùng bất kỳ chồng nào, bạn <b>phải</b> chọn nó trước, không được né.</li>
+        <li>Địch có hiệu ứng <b>Triệu hồi</b> sẽ kéo thêm 1 thẻ địch nữa vào trận — chuẩn bị tinh thần đánh 2 chọi 1.</li>
+      </ul>
+      <h4>② Giao tranh — pha Chiến thuật (lượt của bạn)</h4>
+      <p>Pha này lặp lại tối đa số lần bằng chỉ số <b>Chiến thuật</b> của bạn. Mỗi lượt Chiến thuật gồm 3 thao tác:</p>
+      <ol>
+        <li><b>Chọn xúc xắc:</b> bấm vào các xúc xắc trong kho để "cam kết" chúng vào trận (bấm lại để bỏ chọn). Đây là quyết định quan trọng nhất game: cam kết bao nhiêu, màu nào.</li>
+        <li><b>Đổ xúc xắc:</b> bấm nút Đổ. ✦ = 1 sát thương, ✸ crit = 2 sát thương, ○ = trượt.</li>
+        <li><b>Gán xúc xắc:</b> bấm chọn 1 xúc xắc trúng, rồi bấm vào thẻ địch để dồn sát thương đó vào nó. Sát thương cộng dồn được ghi bằng <b>hàng kim cương đỏ</b> dưới thẻ: kim cương tô xám = đã nhận đủ phần đó. Địch gục khi tổng sát thương ≥ số kim cương của nó. Bạn không bắt buộc gán hết — nhưng xúc xắc chưa gán sẽ mất khi sang lượt Chiến thuật mới.</li>
+      </ol>
+      <p>Xúc xắc đã cam kết, dù trúng hay trượt, đều chuyển sang khu <b>Kiệt sức</b> khi lượt Chiến thuật kết thúc. Hạ hết địch đang hoạt động = thắng giao tranh ngay, sang bước ④.</p>
+      <h4>③ Giải quyết — địch đánh trả</h4>
+      <p>Nếu hết lượt Chiến thuật mà vẫn còn địch sống: cộng toàn bộ <b>sát thương (số cạnh biểu tượng khiên vỡ ở góc thẻ)</b> của các địch còn sống và trừ thẳng vào <b>Máu</b> của bạn. Sau đó các địch đó rút lui (bị loại khỏi ván). Địch <b>Dễ nổ</b> còn sống sẽ gây thêm +1 sát thương.</p>
+      <h4>④ Dọn dẹp &amp; hồi xúc xắc</h4>
+      <ul>
+        <li><b>Nếu thắng giao tranh:</b> nhận phần thưởng in trên (các) thẻ địch đã hạ (tăng chỉ số, hồi máu, vật phẩm…), rồi <b>bắt buộc loại bỏ thẻ trên cùng của 1 chồng bất kỳ</b> (không được loại địch Bắt buộc) — đây là cách bạn "đào" xuống đáy chồng để mở Endgame nhanh hơn, nhưng cũng là bỏ qua phần thưởng của thẻ bị loại.</li>
+        <li><b>Hồi xúc xắc:</b> chọn tối đa số xúc xắc bằng chỉ số <b>Hồi phục</b> từ khu Kiệt sức đưa về kho. Ưu tiên hồi xúc xắc mạnh nếu sắp gặp địch cứng.</li>
+        <li>Sang vòng mới, quay lại bước ①.</li>
+      </ul>
+    </div>
+
+    <div class="guide-sec">
+      <h3>5. Đọc thẻ địch &amp; các hiệu ứng</h3>
+      <table class="dtable">
+        <tr><th>Thành phần</th><th>Ý nghĩa</th></tr>
+        <tr><td><b>LVL 1 / 2 / 3</b></td><td>Cấp độ địch — cấp càng cao càng cứng và đánh càng đau, thưởng càng ngon.</td></tr>
+        <tr><td><b>Hàng kim cương đỏ</b></td><td>Số sát thương cần dồn vào để hạ nó (máu của địch).</td></tr>
+        <tr><td><b>Số sát thương góc thẻ</b></td><td>Lượng Máu bạn mất nếu nó còn sống khi giao tranh kết thúc.</td></tr>
+        <tr><td><b>BẮT BUỘC (viền đỏ)</b></td><td>Phải ưu tiên đánh khi nó ở trên cùng chồng. Là "mini-boss", thưởng lớn.</td></tr>
+        <tr><td><b>Giáp cứng</b></td><td>Hit thường đầu tiên gán vào nó bị chặn hoàn toàn. Hãy mở màn bằng crit.</td></tr>
+        <tr><td><b>Triệu hồi</b></td><td>Khi được kích hoạt, kéo thêm 1 địch nữa vào trận.</td></tr>
+        <tr><td><b>Tái sinh</b></td><td>Đầu mỗi lượt Chiến thuật mới, nó hồi 1 máu. Phải dồn dập hạ trong ít lượt.</td></tr>
+        <tr><td><b>Dễ nổ</b></td><td>Nếu còn sống lúc kết thúc giao tranh, gây thêm +1 sát thương lên bạn.</td></tr>
+      </table>
+      <div class="callout"><b>Vật phẩm:</b> một số địch rơi vật phẩm (Lựu đạn Plasma +2 sát thương, Gel Hồi Phục +2 Máu, Nạp Quá Tải đổ lại toàn bộ xúc xắc trượt). Vật phẩm nằm trong túi đồ, bấm để dùng trong lúc giao tranh. Túi chứa tối đa bằng chỉ số Chiến thuật.</div>
+    </div>
+
+    <div class="guide-sec">
+      <h3>6. Đấu Boss — Endgame</h3>
+      <ul>
+        <li>Ngay khi <b>một chồng địch trống</b>, nút <b>"Đấu BOSS"</b> xuất hiện ở bước Kích hoạt: bạn được quyền lao vào Endgame bất cứ vòng nào sau đó. Nếu cả 3 chồng cùng trống, bạn <b>bị buộc</b> phải đấu Boss.</li>
+        <li>Boss lộ diện kèm <b>đám tùy tùng</b> (địch lôi từ các chồng còn lại). Boss có nhiều máu (12–16) và đánh rất đau.</li>
+        <li>Khác địch thường: <b>Boss không rút lui</b>. Nếu chưa hạ được sau 1 vòng, bạn chịu đòn rồi vòng sau đánh tiếp với lượng máu Boss còn lại — nhưng xúc xắc của bạn thì cứ vơi dần.</li>
+        <li><b>Hạ Boss là THẮNG ngay</b>, kể cả tùy tùng còn sống. Ngược lại Máu về 0 ở bất kỳ đâu là thua.</li>
+      </ul>
+      <div class="callout gold"><b>Mẹo ván đầu:</b> (1) Đừng tiếc xúc xắc vàng/xanh lá cho địch LVL 1 — chúng sinh ra để tiêu hao. (2) Giữ viên đỏ và ít nhất 2 viên tím cho Boss. (3) Thưởng tăng Hồi phục và Chiến thuật đáng giá hơn +1 Máu về lâu dài. (4) Khi còn ít Máu, thà chịu thua 1 giao tranh nhỏ (địch rút lui, mất ít Máu) còn hơn cố xả xúc xắc mạnh. (5) Đào chồng ngắn nhất để mở Endgame sớm khi bạn đang ở đỉnh sức mạnh.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUTORIAL ================= -->
+<section id="screen-tutorial" class="hidden">
+  <div class="wrap">
+    <div class="topbar"><span class="brand"><span class="num">20</span> STRONG</span><span class="sp"></span>
+      <button class="btn btn-ghost btn-sm" data-nav="home">← Màn hình chính</button>
+      <button class="btn btn-ghost btn-sm" data-nav="guide">📖 Đọc luật đầy đủ</button></div>
+    <h2 style="font-size:26px;font-weight:900;margin-top:10px;">🎓 Tutorial — ván mẫu dẫn tay</h2>
+    <p style="color:var(--muted);margin:6px 0 0;">Một ván cố định, game chỉ cho bạn bấm đúng thao tác của từng bước. Sai là nhắc lại — học xong là tự chơi được ván thật.</p>
+    <div class="tut-frame">
+      <div class="tut-text"><span class="who">Huấn luyện viên Sentinel</span><span id="tut-text"></span></div>
+      <div class="tut-board" id="tut-board"></div>
+      <div class="tut-wrong" id="tut-wrong"></div>
+      <div class="tut-progress" id="tut-progress"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="screen-game" class="hidden">
+  <div class="wrap">
+    <div class="topbar"><span class="brand"><span class="num">20</span> STRONG</span><span class="phase-tag" id="phase-tag">Kích hoạt</span><span class="sp"></span>
+      <button class="btn btn-ghost btn-sm" id="btn-game-guide">📖 Luật</button>
+      <button class="btn btn-ghost btn-sm" id="btn-restart">↻ Ván mới</button>
+      <button class="btn btn-ghost btn-sm" data-nav="home">Thoát</button></div>
+    <div class="hintbar" id="hintbar"></div>
+    <div class="board">
+      <div class="panel hero-panel" id="hero-panel"></div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+        <div class="panel">
+          <p class="sec-title">Khu giao tranh</p>
+          <div class="active-zone" id="active-zone"></div>
+          <div id="commit-zone" class="hidden">
+            <p class="sec-title" style="margin-top:14px;">Xúc xắc cam kết — bấm để chọn / bỏ chọn</p>
+            <div class="pool-dice" id="commit-dice"></div>
+          </div>
+          <div id="rolled-zone-wrap" class="hidden">
+            <p class="sec-title" style="margin-top:14px;">Kết quả đổ — bấm 1 xúc xắc trúng, rồi bấm vào địch</p>
+            <div class="rolled-zone" id="rolled-zone"></div>
+          </div>
+          <div id="items-zone" class="hidden">
+            <p class="sec-title" style="margin-top:14px;">Túi vật phẩm</p>
+            <div class="items-row" id="items-row"></div>
+          </div>
+          <div class="action-row" id="action-row"></div>
+        </div>
+        <div class="panel">
+          <p class="sec-title">3 chồng thẻ địch — bấm thẻ trên cùng để kích hoạt</p>
+          <div class="stacks-row" id="stacks-zone"></div>
+          <div id="boss-zone" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="logbox" id="logbox"></div>
+  </div>
+</section>
+
+<div id="overlay" class="overlay hidden"><div class="box" id="overlay-box"></div></div>
+
+<footer>Bản web fan-made theo bộ 20 Strong: Solar Sentinels của Chip Theory Games — luật phỏng theo rulebook &amp; bản Board Game Arena công khai. Chơi solo, không cần đăng nhập.</footer>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+var FACES = {
+  y:["C","H","M","M","M","M"],
+  g:["C","H","H","M","M","M"],
+  b:["C","H","H","H","M","M"],
+  p:["C","H","H","H","H","M"],
+  r:["C","H","H","H","H","H"]
+};
+var FACE_SYM = {C:"✸", H:"✦", M:"○"};
+var FACE_DMG = {C:2, H:1, M:0};
+var COLOR_NAME = {y:"Vàng", g:"Xanh lá", b:"Xanh dương", p:"Tím", r:"Đỏ"};
+var POOL_START = ["y","y","y","y","g","g","g","g","b","b","b","b","p","p","p","p","r"];
+
+var HEROES = [
+  {id:"kael", name:"KAEL", cls:"Pike Master", hp:6, strat:2, rec:3,
+   ability:"Đòn xuyên tâm: crit của Kael gây +1 sát thương khi đánh Boss.",
+   desc:"Trâu nhất đội, hồi xúc xắc nhanh. Hợp người mới: ít lượt đổ mỗi trận nhưng chịu đòn tốt."},
+  {id:"solara", name:"SOLARA", cls:"Solar Captain", hp:5, strat:3, rec:3,
+   ability:"Vinh quang: hạ 1 địch BẮT BUỘC thì hồi ngay 1 Máu.",
+   desc:"Cân bằng mọi mặt, không điểm yếu. Lựa chọn an toàn cho ván đầu tiên."},
+  {id:"nyx", name:"NYX", cls:"Shadow Blade", hp:4, strat:4, rec:2,
+   ability:"Đòn chớp nhoáng: mỗi giao tranh, được đổ lại miễn phí 1 xúc xắc trượt.",
+   desc:"Máu giấy nhưng tới 4 lượt Chiến thuật — dồn dập, mạo hiểm, sát thương bùng nổ."}
+];
+
+var ENEMY_TYPES = [
+  {name:"Ấu Trùng Máu", lvl:1, hp:3, dmg:1, eff:null, rew:{t:"rec_dice", n:2}},
+  {name:"Drone Lạc Bầy", lvl:1, hp:2, dmg:1, eff:null, rew:{t:"heal", n:1}},
+  {name:"Ruồi Máu", lvl:1, hp:3, dmg:1, eff:"volatile", rew:{t:"item"}},
+  {name:"Bọ Gai Thép", lvl:1, hp:4, dmg:1, eff:"armor", rew:{t:"rec", n:1}},
+  {name:"Sâu Cát Đói", lvl:1, hp:3, dmg:2, eff:null, rew:{t:"heal", n:1}},
+  {name:"Ong Plasma", lvl:2, hp:4, dmg:2, eff:"summon", rew:{t:"strat", n:1}},
+  {name:"Kẻ Cắt Xén", lvl:2, hp:5, dmg:2, eff:null, rew:{t:"item"}},
+  {name:"Bọ Hung Thép", lvl:2, hp:5, dmg:2, eff:"armor", rew:{t:"heal", n:2}},
+  {name:"Ký Sinh Tái Tạo", lvl:2, hp:4, dmg:2, eff:"regen", rew:{t:"rec", n:1}},
+  {name:"Nhện Mặt Trăng", lvl:2, hp:5, dmg:3, eff:null, rew:{t:"hp", n:1}},
+  {name:"Chúa Bọ Chiến", lvl:3, hp:7, dmg:3, eff:null, mand:true, rew:{t:"strat", n:1}},
+  {name:"Kẻ Hành Quyết", lvl:3, hp:6, dmg:3, eff:"volatile", rew:{t:"item"}},
+  {name:"Mẹ Bầy Đàn", lvl:3, hp:6, dmg:2, eff:"summon", mand:true, rew:{t:"hp", n:1}},
+  {name:"Golem Nham Thạch", lvl:3, hp:8, dmg:3, eff:"armor", rew:{t:"heal", n:2}}
+];
+var EFF_TEXT = {
+  armor:"Giáp cứng — hit thường đầu tiên bị chặn, hãy mở màn bằng crit.",
+  summon:"Triệu hồi — khi kích hoạt, kéo thêm 1 địch nữa vào trận.",
+  regen:"Tái sinh — đầu mỗi lượt Chiến thuật mới, hồi 1 máu.",
+  volatile:"Dễ nổ — nếu còn sống khi giao tranh kết thúc, gây thêm +1 sát thương."
+};
+var BOSSES = [
+  {name:"TYRANT SỪNG ĐỎ", hp:14, dmg:3, eff:"armor", ent:2},
+  {name:"MẸ BẦY HORDE", hp:12, dmg:2, eff:"summon", ent:3},
+  {name:"CHÚA TỂ MẶT TRĂNG", hp:16, dmg:4, eff:null, ent:2},
+  {name:"KẺ NUỐT MẶT TRỜI", hp:13, dmg:3, eff:"volatile", ent:2}
+];
+var ITEMS = [
+  {id:"grenade", name:"💣 Lựu Đạn Plasma", desc:"+2 sát thương vào 1 địch (bấm vật phẩm rồi bấm địch)"},
+  {id:"gel", name:"✚ Gel Hồi Phục", desc:"Hồi ngay 2 Máu"},
+  {id:"over", name:"⚡ Nạp Quá Tải", desc:"Đổ lại toàn bộ xúc xắc trượt của lượt đổ hiện tại"}
+];
+var ART_POS = ["center 18%","center 42%","center 65%","center 30%","center 80%","center 55%"];
+
+/* ================= HELPERS ================= */
+function $(id){return document.getElementById(id);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function dieHTML(color, face, cls){
+  var sym = face ? FACE_SYM[face] : "✦";
+  var miss = face==="M" ? " miss" : "";
+  return '<span class="die '+color+(cls?" "+cls:"")+miss+'">'+sym+'</span>';
+}
+function statDieHTML(kind, val){
+  var icon = kind==="hp" ? '<span style="color:var(--heart)">♥</span>' : kind==="strat" ? '<span style="color:var(--flag)">⚑</span>' : '<span style="color:var(--rec)">↻</span>';
+  return '<span class="die stat">'+icon+'<small>'+val+'</small></span>';
+}
+function diamondsHTML(e){
+  var s="";
+  for(var i=0;i<e.maxhp;i++){ s += '<span class="dia'+(i < e.dmgTaken ? " filled":"")+'"></span>'; }
+  return s;
+}
+function enemyCardHTML(e, opts){
+  opts = opts || {};
+  var cls = "ecard" + (e.mand?" mandatory":"") + (e.isBoss?" boss-card":"") + (e.dmgTaken>=e.maxhp?" defeated":"") + (opts.targetable?" targetable":"");
+  var art = e.isBoss ? "img-a.webp" : "img-a.webp";
+  var pos = e.isBoss ? "center 22%" : ART_POS[e.artSeed % ART_POS.length];
+  var eff = e.eff ? '<div class="eff">⚠ '+EFF_TEXT[e.eff]+'</div>' : "";
+  var rew = e.rewText ? '<div class="rew">🎁 Thưởng: '+e.rewText+'</div>' : "";
+  var mand = e.mand ? '<span class="tag-mand">BẮT BUỘC</span>' : "";
+  var lvl = e.isBoss ? '<span class="lvl boss">BOSS</span>' : '<span class="lvl">LVL '+e.lvl+'</span>';
+  var pct = Math.max(0, Math.round((e.maxhp - e.dmgTaken)/e.maxhp*100));
+  return '<div class="'+cls+'" '+(opts.attrs||"")+' role="button" tabindex="0">'
+    + '<div class="eart"><img src="'+art+'" alt="" style="object-position:'+pos+'" /></div>'
+    + '<div class="ebody"><div class="ename">'+e.name+' '+lvl+mand+'</div>'
+    + eff + rew
+    + '<div class="hpbar"><i style="width:'+pct+'%"></i></div>'
+    + '<div class="diamonds">'+diamondsHTML(e)+'<span class="dmg-badge">💥 gây '+e.dmg+' sát thương</span></div>'
+    + '</div></div>';
+}
+function rewardText(r){
+  if(!r) return "";
+  switch(r.t){
+    case "heal": return "+"+r.n+" Máu";
+    case "hp": return "+1 Máu tối đa & hồi 1 (tăng chỉ số Máu)";
+    case "strat": return "+1 Chiến thuật";
+    case "rec": return "+1 Hồi phục";
+    case "rec_dice": return "Hồi ngay "+r.n+" xúc xắc kiệt sức";
+    case "item": return "1 vật phẩm ngẫu nhiên";
+  }
+  return "";
+}
+function makeEnemy(typeIdx){
+  var t = ENEMY_TYPES[typeIdx % ENEMY_TYPES.length];
+  return {name:t.name, lvl:t.lvl, maxhp:t.hp, dmgTaken:0, dmg:t.dmg, eff:t.eff, mand:!!t.mand,
+          rew:t.rew, rewText:rewardText(t.rew), isBoss:false, armorUsed:false, artSeed:typeIdx*3+Math.floor(Math.random()*3)};
+}
+
+/* ================= NAV ================= */
+function showScreen(name){
+  ["home","heroes","guide","tutorial","game"].forEach(function(s){
+    $("screen-"+s).classList.toggle("hidden", s!==name);
+  });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.addEventListener("click", function(){ showScreen(b.getAttribute("data-nav")); });
+});
+$("btn-play").addEventListener("click", function(){ showScreen("heroes"); });
+$("btn-guide").addEventListener("click", function(){ showScreen("guide"); });
+$("btn-tutorial").addEventListener("click", function(){ showScreen("tutorial"); startTutorial(); });
+$("btn-game-guide").addEventListener("click", function(){ showScreen("guide"); });
+
+/* home dice strip */
+(function(){
+  var h = '<span class="lbl">Bộ 20 xúc xắc:</span>';
+  POOL_START.forEach(function(c){ h += dieHTML(c, null, "small"); });
+  h += statDieHTML("hp",5)+statDieHTML("strat",3)+statDieHTML("rec",2);
+  $("home-dice-strip").innerHTML = h;
+})();
+
+/* hero select */
+var selectedHero = null;
+(function(){
+  var g = $("hero-grid");
+  HEROES.forEach(function(h, i){
+    var card = document.createElement("button");
+    card.className = "hero-card"; card.type="button";
+    card.innerHTML = '<div class="art"><img src="img-b.webp" alt="Chiến binh '+h.name+'" style="object-position:center '+(12+i*22)+'%"/></div>'
+      + '<div class="body"><div class="cls">'+h.cls+'</div><h3>'+h.name+'</h3>'
+      + '<div class="stat-row">'
+      + '<span class="stat-chip"><span class="ic ic-heart">♥</span> Máu '+h.hp+'</span>'
+      + '<span class="stat-chip"><span class="ic ic-flag">⚑</span> Chiến thuật '+h.strat+'</span>'
+      + '<span class="stat-chip"><span class="ic ic-rec">↻</span> Hồi phục '+h.rec+'</span></div>'
+      + '<p>'+h.desc+'</p><p><b style="color:var(--gold-lt)">Kỹ năng:</b> '+h.ability+'</p></div>';
+    card.addEventListener("click", function(){
+      selectedHero = h;
+      g.querySelectorAll(".hero-card").forEach(function(c){c.classList.remove("sel");});
+      card.classList.add("sel");
+      $("btn-start").disabled = false;
+    });
+    g.appendChild(card);
+  });
+})();
+$("btn-start").addEventListener("click", function(){ if(selectedHero) startGame(selectedHero); });
+$("btn-restart").addEventListener("click", function(){ showScreen("heroes"); });
+
+/* ================= GAME STATE ================= */
+var G = null;
+function log(msg, cls){
+  G.log.unshift({msg:msg, cls:cls||""});
+  if(G.log.length>30) G.log.pop();
+  $("logbox").innerHTML = G.log.map(function(l){return '<div class="'+l.cls+'">'+l.msg+'</div>';}).join("");
+}
+function startGame(hero){
+  var deck = [];
+  ENEMY_TYPES.forEach(function(_, i){ deck.push(i); });
+  deck = shuffle(deck.concat(shuffle([0,1,2,3,4,5,6,7,8,9])));
+  while(deck.length < 21) deck.push(Math.floor(Math.random()*ENEMY_TYPES.length));
+  deck = deck.slice(0,21);
+  var stacks = [deck.slice(0,7).map(makeEnemy), deck.slice(7,14).map(makeEnemy), deck.slice(14,21).map(makeEnemy)];
+  var bossT = BOSSES[Math.floor(Math.random()*BOSSES.length)];
+  G = {
+    hero: hero, hp: hero.hp, hpMax: hero.hp, strat: hero.strat, rec: hero.rec,
+    pool: POOL_START.slice(), exhausted: [],
+    stacks: stacks, active: [], boss: null, bossRevealed:false, endgame:false,
+    round: 1, phase: "activate", stratLeft: hero.strat,
+    committed: [], rolled: [], selectedDie: -1, selectedCommit: {},
+    items: [], kills: 0, freeRerollUsed: false, targetingItem: false,
+    log: [], pendingDiscard: false, recoverLeft: 0, gameOver:false
+  };
+  showScreen("game");
+  log("🚀 Đột kích bắt đầu! "+hero.name+" tiến vào căn cứ Horde.", "gold");
+  renderGame("Chọn 1 thẻ địch trên cùng của một chồng để bắt đầu giao tranh.");
+}
+function anyMandatoryTop(){
+  return G.stacks.some(function(s){ return s.length && s[0].mand; });
+}
+function stackEmptyExists(){ return G.stacks.some(function(s){ return s.length===0; }); }
+function allStacksEmpty(){ return G.stacks.every(function(s){ return s.length===0; }); }
+
+function hintForPhase(){
+  switch(G.phase){
+    case "activate":
+      if(G.endgame) return "";
+      if(anyMandatoryTop()) return '<span class="step-tag">Bước 1 · Kích hoạt</span>Có địch <b>BẮT BUỘC</b> (viền đỏ) đang ở trên cùng — bạn <b>phải bấm vào nó</b> trước, không được chọn địch khác.';
+      return '<span class="step-tag">Bước 1 · Kích hoạt</span><b>Bây giờ:</b> bấm vào <b>thẻ trên cùng của 1 chồng địch</b> bên dưới để đưa nó vào giao tranh. Địch LVL thấp, ít kim cương đỏ = dễ hạ.' + (stackEmptyExists() ? ' Một chồng đã trống — bạn có thể bấm <b>Đấu BOSS</b> bất cứ lúc nào!' : '');
+    case "commit":
+      return '<span class="step-tag">Bước 2 · Giao tranh</span><b>Bây giờ:</b> bấm chọn xúc xắc trong kho để cam kết (địch cần tổng sát thương bằng số kim cương đỏ), rồi bấm <b>Đổ xúc xắc</b>. Lượt Chiến thuật còn: <b>'+G.stratLeft+'</b>. Đừng xả hết xúc xắc mạnh vào địch yếu!';
+    case "assign":
+      return '<span class="step-tag">Bước 2 · Giao tranh</span><b>Bây giờ:</b> bấm chọn 1 <b>xúc xắc trúng</b> (✦ = 1, ✸ crit = 2 sát thương), rồi <b>bấm vào thẻ địch</b> để dồn sát thương. Xong xuôi thì bấm "Đổ tiếp" hoặc kết thúc giao tranh.';
+    case "resolve":
+      return '<span class="step-tag">Bước 3 · Giải quyết</span>Hết lượt Chiến thuật mà địch còn sống — bấm nút bên dưới để <b>chịu đòn</b>: bạn mất Máu bằng tổng sát thương của địch còn sống, chúng sẽ rút lui.';
+    case "discard":
+      return '<span class="step-tag">Bước 4 · Dọn dẹp</span>Thắng giao tranh! Giờ <b>bấm vào thẻ trên cùng của 1 chồng</b> để loại bỏ nó khỏi ván (đào xuống đáy chồng, mở đường tới Boss). Không được loại địch BẮT BUỘC.';
+    case "recover":
+      return '<span class="step-tag">Bước 4 · Hồi xúc xắc</span><b>Bây giờ:</b> bấm chọn tối đa <b>'+G.rec+'</b> xúc xắc kiệt sức để đưa về kho (còn chọn: <b>'+G.recoverLeft+'</b>), rồi bấm Xác nhận. Ưu tiên xúc xắc tím/đỏ nếu sắp đánh địch cứng.';
+    case "bosscommit":
+      return '<span class="step-tag">ENDGAME · Boss</span>Boss không rút lui — máu của nó giữ nguyên qua các vòng. Chọn xúc xắc và đổ như thường, hạ Boss là <b>THẮNG</b>!';
+  }
+  return "";
+}
+
+/* ================= RENDER GAME ================= */
+function renderGame(){
+  if(!G) return;
+  $("hintbar").innerHTML = G.gameOver ? "Ván chơi đã kết thúc." : hintForPhase();
+  $("phase-tag").textContent = G.endgame ? "ENDGAME — BOSS" :
+    ({activate:"① Kích hoạt", commit:"② Giao tranh", assign:"② Giao tranh", resolve:"③ Giải quyết", discard:"④ Dọn dẹp", recover:"④ Hồi xúc xắc", bosscommit:"ENDGAME"})[G.phase] || G.phase;
+
+  /* hero panel */
+  var poolCounts = {};
+  G.pool.forEach(function(c){ poolCounts[c]=(poolCounts[c]||0)+1; });
+  var poolStr = Object.keys(COLOR_NAME).map(function(k){ return COLOR_NAME[k]+": "+(poolCounts[k]||0); }).join(" · ");
+  var exhHTML = G.exhausted.length ? G.exhausted.map(function(c){ return dieHTML(c, null, "small"); }).join("") : '<span style="color:var(--faint);font-size:13px;">Chưa có xúc xắc kiệt sức</span>';
+  var recoverMode = G.phase==="recover";
+  var exhSel = G._recoverSel || [];
+  if(recoverMode){
+    exhHTML = G.exhausted.map(function(c, i){
+      return '<button type="button" class="diebtn" data-recover="'+i+'"><span class="die '+c+(exhSel.indexOf(i)>=0?" sel":"")+'">✦</span></button>';
+    }).join("") || '<span style="color:var(--faint);font-size:13px;">Không có xúc xắc nào kiệt sức</span>';
+  }
+  $("hero-panel").innerHTML =
+    '<div class="art"><img src="img-b.webp" alt="Chiến binh '+G.hero.name+'"/></div>'
+    + '<div class="cls" style="color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.12em;">'+G.hero.cls.toUpperCase()+'</div>'
+    + '<h3>'+G.hero.name+'</h3>'
+    + '<div class="big-stats">'
+    + '<div class="big-stat">'+statDieHTML("hp",G.hp)+'<span class="v" style="color:'+(G.hp<=2?"var(--red)":"var(--ink)")+'">'+G.hp+'</span><span class="k">♥ Máu</span></div>'
+    + '<div class="big-stat">'+statDieHTML("strat",G.strat)+'<span class="v">'+G.strat+'</span><span class="k">⚑ Chiến thuật</span></div>'
+    + '<div class="big-stat">'+statDieHTML("rec",G.rec)+'<span class="v">'+G.rec+'</span><span class="k">↻ Hồi phục</span></div></div>'
+    + '<p class="sec-title">Kho xúc xắc ('+G.pool.length+'/17)</p>'
+    + '<div class="pool-dice">'+ (G.pool.length ? G.pool.map(function(c){return dieHTML(c,null,"small");}).join("") : '<span style="color:var(--red);font-size:13px;font-weight:700;">Kho trống!</span>') +'</div>'
+    + '<div class="pool-counts">'+poolStr+'</div>'
+    + '<p class="sec-title" style="margin-top:12px;">Kiệt sức ('+G.exhausted.length+')</p>'
+    + '<div class="pool-dice">'+exhHTML+'</div>'
+    + '<div class="dial-row"><div class="dial"><div class="dv"><b>'+G.round+'</b><span>VÒNG</span></div></div>'
+    + '<div class="dial-txt">Vòng chơi (vòng xoay nguy hiểm)<br/>Đã hạ: <b>'+G.kills+'</b> địch · Địch còn: <b>'+G.stacks.reduce(function(a,s){return a+s.length;},0)+'</b></div></div>';
+
+  document.querySelectorAll("[data-recover]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-recover"),10);
+      var sel = G._recoverSel || (G._recoverSel = []);
+      var ix = sel.indexOf(i);
+      if(ix>=0){ sel.splice(ix,1); G.recoverLeft++; }
+      else if(G.recoverLeft>0){ sel.push(i); G.recoverLeft--; }
+      renderGame();
+    });
+  });
+
+  /* active zone */
+  var az = $("active-zone");
+  if(!G.active.length){
+    az.innerHTML = '<p style="color:var(--faint);margin:4px 0;">Chưa có địch nào trong khu giao tranh. '+(G.endgame?"":"Chọn 1 thẻ ở các chồng bên dưới.")+'</p>';
+  } else {
+    az.innerHTML = G.active.map(function(e, i){
+      return enemyCardHTML(e, {targetable: G.phase==="assign" || G.targetingItem, attrs:'data-enemy="'+i+'"'});
+    }).join("");
+    az.querySelectorAll("[data-enemy]").forEach(function(el){
+      el.addEventListener("click", function(){ onEnemyClicked(parseInt(el.getAttribute("data-enemy"),10)); });
+    });
+  }
+
+  /* commit zone */
+  var cz = $("commit-zone");
+  if(G.phase==="commit" || G.phase==="bosscommit"){
+    cz.classList.remove("hidden");
+    $("commit-dice").innerHTML = G.pool.map(function(c, i){
+      var sel = G.selectedCommit[i];
+      return '<button type="button" class="diebtn" data-commit="'+i+'"><span class="die '+c+(sel?" sel":"")+'">✦</span></button>';
+    }).join("") || '<span style="color:var(--red);font-weight:700;">Kho trống — không còn xúc xắc để đổ!</span>';
+    cz.querySelectorAll("[data-commit]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = parseInt(b.getAttribute("data-commit"),10);
+        G.selectedCommit[i] = !G.selectedCommit[i];
+        renderGame();
+      });
+    });
+  } else cz.classList.add("hidden");
+
+  /* rolled zone */
+  var rz = $("rolled-zone-wrap");
+  if(G.phase==="assign" && G.rolled.length){
+    rz.classList.remove("hidden");
+    $("rolled-zone").innerHTML = G.rolled.map(function(r, i){
+      var used = r.used;
+      return '<button type="button" class="diebtn" data-roll="'+i+'" '+(used||r.face==="M"?"disabled":"")+'><span class="die '+r.color+(G.selectedDie===i?" sel":"")+(used?" used":"")+'">'+FACE_SYM[r.face]+'</span></button>';
+    }).join("");
+    rz.querySelectorAll("[data-roll]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = parseInt(b.getAttribute("data-roll"),10);
+        if(G.rolled[i].face!=="M" && !G.rolled[i].used) G.selectedDie = (G.selectedDie===i ? -1 : i);
+        renderGame();
+      });
+    });
+  } else rz.classList.add("hidden");
+
+  /* items */
+  var iz = $("items-zone");
+  if(G.items.length && (G.phase==="commit"||G.phase==="assign"||G.phase==="bosscommit")){
+    iz.classList.remove("hidden");
+    $("items-row").innerHTML = G.items.map(function(it, i){
+      return '<button type="button" class="item-chip" data-item="'+i+'">'+it.name+'<small>'+it.desc+'</small></button>';
+    }).join("");
+    iz.querySelectorAll("[data-item]").forEach(function(b){
+      b.addEventListener("click", function(){ useItem(parseInt(b.getAttribute("data-item"),10)); });
+    });
+  } else iz.classList.add("hidden");
+
+  /* actions */
+  renderActions();
+
+  /* stacks */
+  var sz = $("stacks-zone");
+  var mandMode = anyMandatoryTop();
+  sz.innerHTML = G.stacks.map(function(s, si){
+    if(!s.length) return '<div class="stack"><div class="stack-empty">CHỒNG '+ (si+1) +'<br/>ĐÃ DỌN SẠCH ✓</div><div class="stack-count">0 thẻ</div></div>';
+    var e = s[0];
+    var clickable = (G.phase==="activate" && !G.endgame && (!mandMode || e.mand)) || (G.phase==="discard" && !e.mand);
+    var card = enemyCardHTML(e, {targetable: clickable, attrs:'data-stack="'+si+'"'});
+    return '<div class="stack">'+card+'<div class="stack-count">Chồng '+(si+1)+' · còn '+s.length+' thẻ</div></div>';
+  }).join("");
+  sz.querySelectorAll("[data-stack]").forEach(function(el){
+    el.addEventListener("click", function(){ onStackClicked(parseInt(el.getAttribute("data-stack"),10), el); });
+  });
+
+  /* boss zone */
+  var bz = $("boss-zone");
+  if(!G.endgame && G.phase==="activate" && stackEmptyExists()){
+    bz.innerHTML = '<button class="btn btn-red btn-big pulse" id="btn-boss">⚔ ĐẤU BOSS — mở Endgame</button>';
+    $("btn-boss").addEventListener("click", startEndgame);
+  } else if(!G.endgame && G.phase==="activate" && !stackEmptyExists()){
+    bz.innerHTML = '<p style="color:var(--faint);font-size:13px;margin:2px 0;">🔒 Boss còn ẩn náu — dọn sạch toàn bộ 1 chồng địch để mở Endgame.</p>';
+  } else bz.innerHTML = "";
+}
+
+function renderActions(){
+  var ar = $("action-row");
+  var h = "";
+  if(G.gameOver){ ar.innerHTML=""; return; }
+  if(G.phase==="commit" || G.phase==="bosscommit"){
+    var n = Object.keys(G.selectedCommit).filter(function(k){return G.selectedCommit[k];}).length;
+    h += '<button class="btn btn-gold" id="act-roll" '+(n===0?"disabled":"")+'>🎲 Đổ xúc xắc ('+n+' viên)</button>';
+    if(G.phase==="bosscommit" || true) h += '<button class="btn" id="act-skipcommit">Bỏ lượt đổ này</button>';
+  }
+  if(G.phase==="assign"){
+    var anyAlive = G.active.some(function(e){return e.dmgTaken < e.maxhp;});
+    if(anyAlive && G.stratLeft>0) h += '<button class="btn btn-gold" id="act-nextphase">Đổ tiếp — lượt Chiến thuật mới (còn '+G.stratLeft+')</button>';
+    if(anyAlive && G.stratLeft===0) h += '<button class="btn btn-red" id="act-resolve">Kết thúc giao tranh — chịu đòn</button>';
+    if(!anyAlive) h += '<button class="btn btn-gold" id="act-claim">Nhận thưởng &amp; dọn dẹp</button>';
+    if(G.hero.id==="nyx" && !G.freeRerollUsed && G.rolled.some(function(r){return r.face==="M" && !r.used;}))
+      h += '<button class="btn" id="act-freereroll">🗡 Nyx: đổ lại 1 xúc xắc trượt (miễn phí)</button>';
+  }
+  if(G.phase==="resolve") h += '<button class="btn btn-red" id="act-resolve2">Chịu đòn &amp; kết thúc vòng</button>';
+  if(G.phase==="recover") h += '<button class="btn btn-gold" id="act-confirmrecover">Xác nhận hồi xúc xắc</button>';
+  ar.innerHTML = h;
+  var bind = function(id, fn){ var el=$(id); if(el) el.addEventListener("click", fn); };
+  bind("act-roll", doRoll);
+  bind("act-skipcommit", function(){ endStrategyPhase(true); });
+  bind("act-nextphase", function(){ endStrategyPhase(false); });
+  bind("act-resolve", doResolve);
+  bind("act-resolve2", doResolve);
+  bind("act-claim", claimRewards);
+  bind("act-confirmrecover", confirmRecover);
+  bind("act-freereroll", function(){
+    var ix = G.rolled.findIndex(function(r){return r.face==="M" && !r.used;});
+    if(ix>=0){ G.rolled[ix].face = FACES[G.rolled[ix].color][Math.floor(Math.random()*6)]; G.freeRerollUsed = true; log("🗡 Nyx đổ lại 1 xúc xắc trượt → "+FACE_SYM[G.rolled[ix].face], "gold"); renderGame(); }
+  });
+}
+
+/* ================= GAME ACTIONS ================= */
+function onStackClicked(si, el){
+  var s = G.stacks[si];
+  if(!s.length) return;
+  if(G.phase==="activate" && !G.endgame){
+    if(anyMandatoryTop() && !s[0].mand){ el.classList.add("shake"); setTimeout(function(){el.classList.remove("shake");},400); return; }
+    var e = s.shift();
+    G.active = [e];
+    log("⚔ Kích hoạt: "+e.name+" (LVL "+e.lvl+", cần "+e.maxhp+" sát thương).");
+    if(e.eff==="summon") pullSummon();
+    G.phase = "commit"; G.stratLeft = G.strat; G.selectedCommit = {};
+    renderGame();
+  } else if(G.phase==="discard"){
+    if(s[0].mand){ el.classList.add("shake"); setTimeout(function(){el.classList.remove("shake");},400); return; }
+    var d = s.shift();
+    log("🗑 Dọn dẹp: loại bỏ thẻ "+d.name+" khỏi ván.");
+    startRecoverPhase();
+  }
+}
+function pullSummon(){
+  var candidates = [];
+  G.stacks.forEach(function(s, si){ if(s.length) candidates.push(si); });
+  if(!candidates.length) return;
+  var si = candidates[Math.floor(Math.random()*candidates.length)];
+  var e = G.stacks[si].shift();
+  G.active.push(e);
+  log("🌀 Triệu hồi! "+e.name+" bị kéo thêm vào trận.", "bad");
+  if(e.eff==="summon" && G.active.length<3) pullSummon();
+}
+function doRoll(){
+  var chosen = [];
+  var newPool = [];
+  G.pool.forEach(function(c, i){ if(G.selectedCommit[i]) chosen.push(c); else newPool.push(c); });
+  if(!chosen.length) return;
+  G.pool = newPool;
+  G.committed = chosen;
+  G.rolled = chosen.map(function(c){
+    return {color:c, face:FACES[c][Math.floor(Math.random()*6)], used:false};
+  });
+  G.selectedCommit = {}; G.selectedDie = -1;
+  G.phase = "assign";
+  var hits = G.rolled.filter(function(r){return r.face!=="M";}).length;
+  log("🎲 Đổ "+chosen.length+" xúc xắc: "+hits+" trúng, "+(chosen.length-hits)+" trượt.");
+  renderGame();
+  /* rolling animation */
+  document.querySelectorAll("#rolled-zone .die").forEach(function(d){ d.classList.add("rolling"); });
+}
+function onEnemyClicked(i){
+  var e = G.active[i];
+  if(!e || e.dmgTaken>=e.maxhp) return;
+  if(G.targetingItem){
+    e.dmgTaken = Math.min(e.maxhp, e.dmgTaken + 2);
+    G.targetingItem = false;
+    log("💣 Lựu đạn Plasma gây 2 sát thương lên "+e.name+".", "good");
+    afterDamage(e);
+    renderGame();
+    return;
+  }
+  if(G.phase!=="assign" || G.selectedDie<0) return;
+  var r = G.rolled[G.selectedDie];
+  if(!r || r.used || r.face==="M") return;
+  var dmg = FACE_DMG[r.face];
+  if(e.eff==="armor" && !e.armorUsed && r.face==="H"){
+    e.armorUsed = true; r.used = true; G.selectedDie = -1;
+    log("🛡 Giáp cứng của "+e.name+" chặn hit thường!", "bad");
+    renderGame(); return;
+  }
+  if(e.isBoss && r.face==="C" && G.hero.id==="kael") dmg += 1;
+  e.dmgTaken = Math.min(e.maxhp, e.dmgTaken + dmg);
+  r.used = true; G.selectedDie = -1;
+  log(FACE_SYM[r.face]+" Gán "+dmg+" sát thương vào "+e.name+" ("+e.dmgTaken+"/"+e.maxhp+").");
+  afterDamage(e);
+  renderGame();
+}
+function afterDamage(e){
+  if(e.dmgTaken>=e.maxhp){
+    G.kills++;
+    log("☠ Hạ gục "+e.name+"!", "good");
+    if(e.mand && G.hero.id==="solara" && !e.isBoss){
+      G.hp = Math.min(6, G.hp+1); log("✚ Solara hồi 1 Máu nhờ hạ địch BẮT BUỘC.", "good");
+    }
+    if(e.isBoss){ winGame(); }
+  }
+}
+function endStrategyPhase(skipped){
+  /* committed dice exhaust */
+  G.exhausted = G.exhausted.concat(G.committed);
+  G.committed = []; G.rolled = []; G.selectedDie = -1;
+  if(!skipped) G.stratLeft--;
+  else G.stratLeft--;
+  var anyAlive = G.active.some(function(e){return e.dmgTaken < e.maxhp;});
+  if(!anyAlive){ G.phase="assign"; renderGame(); return; }
+  /* regen */
+  G.active.forEach(function(e){
+    if(e.eff==="regen" && e.dmgTaken>0 && e.dmgTaken<e.maxhp){ e.dmgTaken--; log("🌿 "+e.name+" tái sinh, hồi 1 máu.", "bad"); }
+  });
+  if(G.stratLeft<=0){ G.phase = "resolve"; }
+  else { G.phase = G.endgame ? "bosscommit" : "commit"; G.selectedCommit = {}; }
+  renderGame();
+}
+function doResolve(){
+  var dmg = 0;
+  G.active.forEach(function(e){
+    if(e.dmgTaken < e.maxhp){ dmg += e.dmg; if(e.eff==="volatile") dmg += 1; }
+  });
+  G.exhausted = G.exhausted.concat(G.committed);
+  G.committed = []; G.rolled = [];
+  G.hp -= dmg;
+  log("💥 Địch còn sống đánh trả: bạn mất "+dmg+" Máu (còn "+Math.max(0,G.hp)+").", "bad");
+  G.active = [];
+  if(G.hp<=0){ loseGame(); return; }
+  if(G.endgame){ G.round++; G.phase="bosscommit"; G.stratLeft = G.strat; G.selectedCommit={}; startRecoverPhase(true); return; }
+  startRecoverPhase();
+}
+function claimRewards(){
+  G.exhausted = G.exhausted.concat(G.committed);
+  G.committed = []; G.rolled = [];
+  G.active.forEach(function(e){
+    if(e.dmgTaken>=e.maxhp && e.rew && !e.isBoss) applyReward(e.rew, e.name);
+  });
+  G.active = G.active.filter(function(e){ return e.isBoss && e.dmgTaken < e.maxhp; });
+  if(G.endgame){ startRecoverPhase(true); return; }
+  /* cleanup discard if any stack has cards */
+  var canDiscard = G.stacks.some(function(s){ return s.length && !s[0].mand; }) ;
+  var anyCards = G.stacks.some(function(s){ return s.length; });
+  if(anyCards && canDiscard){ G.phase = "discard"; renderGame(); }
+  else startRecoverPhase();
+}
+function applyReward(r, fromName){
+  if(!r) return;
+  switch(r.t){
+    case "heal": G.hp = Math.min(6, G.hp + r.n); log("🎁 Thưởng từ "+fromName+": hồi "+r.n+" Máu.", "good"); break;
+    case "hp": G.hpMax += 1; G.hp = Math.min(6, G.hp + 1); log("🎁 Thưởng từ "+fromName+": +1 Máu.", "good"); break;
+    case "strat": if(G.strat<6){ G.strat++; log("🎁 Thưởng từ "+fromName+": +1 Chiến thuật (giờ "+G.strat+").", "good"); } else { G.hp=Math.min(6,G.hp+1); log("🎁 Chiến thuật đã tối đa — đổi thành +1 Máu.", "good"); } break;
+    case "rec": if(G.rec<6){ G.rec++; log("🎁 Thưởng từ "+fromName+": +1 Hồi phục (giờ "+G.rec+").", "good"); } else { G.hp=Math.min(6,G.hp+1); log("🎁 Hồi phục đã tối đa — đổi thành +1 Máu.", "good"); } break;
+    case "rec_dice":
+      var take = Math.min(r.n, G.exhausted.length);
+      for(var i=0;i<take;i++) G.pool.push(G.exhausted.pop());
+      log("🎁 Thưởng từ "+fromName+": hồi ngay "+take+" xúc xắc kiệt sức về kho.", "good"); break;
+    case "item":
+      if(G.items.length < G.strat){
+        var it = ITEMS[Math.floor(Math.random()*ITEMS.length)];
+        G.items.push(it); log("🎁 Thưởng từ "+fromName+": nhận vật phẩm "+it.name+".", "good");
+      } else { G.hp = Math.min(6, G.hp+1); log("🎁 Túi vật phẩm đã đầy — đổi thành +1 Máu.", "good"); }
+      break;
+  }
+}
+function useItem(i){
+  var it = G.items[i];
+  if(!it) return;
+  if(it.id==="gel"){ G.hp = Math.min(6, G.hp+2); G.items.splice(i,1); log("✚ Dùng Gel Hồi Phục: +2 Máu.", "good"); renderGame(); return; }
+  if(it.id==="over"){
+    if(G.phase!=="assign" || !G.rolled.some(function(r){return r.face==="M" && !r.used;})){ log("⚡ Nạp Quá Tải chỉ dùng được khi đang có xúc xắc trượt trên bàn.", "bad"); renderGame(); return; }
+    G.rolled.forEach(function(r){ if(r.face==="M") r.face = FACES[r.color][Math.floor(Math.random()*6)]; });
+    G.items.splice(i,1); log("⚡ Nạp Quá Tải: đã đổ lại toàn bộ xúc xắc trượt!", "good"); renderGame(); return;
+  }
+  if(it.id==="grenade"){
+    G.items.splice(i,1); G.targetingItem = true;
+    log("💣 Chọn 1 thẻ địch để ném Lựu Đạn Plasma (+2 sát thương).", "gold"); renderGame(); return;
+  }
+}
+function startRecoverPhase(fromBoss){
+  if(!G.exhausted.length){ finishRound(fromBoss); return; }
+  G.phase = "recover";
+  G.recoverLeft = Math.min(G.rec, G.exhausted.length);
+  G._recoverSel = [];
+  renderGame();
+}
+function confirmRecover(){
+  var sel = (G._recoverSel||[]).slice().sort(function(a,b){return b-a;});
+  sel.forEach(function(i){ G.pool.push(G.exhausted.splice(i,1)[0]); });
+  if(sel.length) log("↻ Hồi "+sel.length+" xúc xắc về kho.", "good");
+  G._recoverSel = [];
+  finishRound(false);
+}
+function finishRound(fromBoss){
+  if(G.gameOver) return;
+  if(G.endgame){
+    var bossAlive = G.boss && G.boss.dmgTaken < G.boss.maxhp;
+    if(bossAlive){
+      G.active = [G.boss].concat(G.active.filter(function(e){return !e.isBoss && e.dmgTaken<e.maxhp;}));
+      G.phase = "bosscommit"; G.stratLeft = G.strat; G.selectedCommit = {};
+      log("👹 Vòng mới — Boss vẫn còn "+(G.boss.maxhp-G.boss.dmgTaken)+" máu.", "bad");
+      renderGame(); return;
+    }
+  }
+  G.round++;
+  G.phase = "activate"; G.active = [];
+  if(allStacksEmpty() && !G.endgame){ startEndgame(); return; }
+  renderGame();
+}
+function startEndgame(){
+  G.endgame = true;
+  var bt = BOSSES[Math.floor(Math.random()*BOSSES.length)];
+  G.boss = {name:bt.name, lvl:4, maxhp:bt.hp, dmgTaken:0, dmg:bt.dmg, eff:bt.eff, mand:false, rew:null, rewText:"", isBoss:true, armorUsed:false, artSeed:1};
+  G.active = [G.boss];
+  log("👹 ENDGAME! Boss lộ diện: "+bt.name+" — "+bt.hp+" máu, gây "+bt.dmg+" sát thương.", "gold");
+  var pulled = 0;
+  for(var si=0; si<G.stacks.length && pulled<bt.ent; si++){
+    while(G.stacks[si].length && pulled<bt.ent){ G.active.push(G.stacks[si].shift()); pulled++; }
+  }
+  if(pulled) log("👥 Boss kéo theo "+pulled+" tùy tùng vào trận.", "bad");
+  if(G.boss.eff==="summon") log("Boss có hiệu ứng Triệu hồi đã tính vào tùy tùng.", "");
+  G.phase = "bosscommit"; G.stratLeft = G.strat; G.selectedCommit = {};
+  renderGame();
+}
+function winGame(){
+  if(G.gameOver) return;
+  G.gameOver = true;
+  showOverlay(true);
+}
+function loseGame(){
+  if(G.gameOver) return;
+  G.gameOver = true; G.hp = 0;
+  showOverlay(false);
+}
+function showOverlay(won){
+  var box = $("overlay-box");
+  box.innerHTML = '<div style="height:170px;border-radius:8px;overflow:hidden;margin-bottom:14px;"><img src="assets/'+(won?"hero.webp":"boss.webp")+'" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;" alt=""/></div>'
+    + '<h2 style="color:'+(won?"var(--gold-lt)":"var(--red)")+'">'+(won?"CHIẾN THẮNG!":"BẠN ĐÃ GỤC NGÃ")+'</h2>'
+    + '<p>'+(won ? "Boss đã bị hạ gục sau "+G.round+" vòng. Mặt Trăng yên bình trở lại — ít nhất là tới ván sau." : "Máu của "+G.hero.name+" đã cạn ở vòng "+G.round+". Bầy Horde tràn xuống Trái Đất… nhưng Sentinel không bao giờ bỏ cuộc vĩnh viễn.")+'</p>'
+    + '<p>Đã hạ <b style="color:var(--ink)">'+G.kills+'</b> địch · Máu còn <b style="color:var(--ink)">'+Math.max(0,G.hp)+'</b> · Xúc xắc còn trong kho <b style="color:var(--ink)">'+G.pool.length+'</b></p>'
+    + '<div class="action-row"><button class="btn btn-gold" id="ov-again">↻ Chơi ván mới</button><button class="btn" id="ov-home">Màn hình chính</button></div>';
+  $("overlay").classList.remove("hidden");
+  $("ov-again").addEventListener("click", function(){ $("overlay").classList.add("hidden"); showScreen("heroes"); });
+  $("ov-home").addEventListener("click", function(){ $("overlay").classList.add("hidden"); showScreen("home"); });
+  renderGame();
+}
+
+/* ================= TUTORIAL ================= */
+var T = null;
+var TUT_STEPS = 12;
+function tutWrong(msg){
+  var w = $("tut-wrong");
+  w.textContent = msg || "";
+  if(msg){ var b=$("tut-board"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
+}
+function tutProgress(){
+  $("tut-progress").innerHTML = Array.from({length:TUT_STEPS}, function(_, i){
+    return '<i class="'+(i<T.step?"done":i===T.step?"on":"")+'"></i>';
+  }).join("");
+}
+function setTut(text, boardHTML){
+  $("tut-text").innerHTML = text;
+  $("tut-board").innerHTML = boardHTML;
+  tutWrong("");
+  tutProgress();
+}
+function tutDie(color, face, attrs, extra){
+  return '<button type="button" class="diebtn" '+(attrs||"")+'><span class="die '+color+(extra?" "+extra:"")+'">'+(face?FACE_SYM[face]:"✦")+'</span></button>';
+}
+function tutEnemy(e, attrs){
+  return enemyCardHTML(e, {targetable:true, attrs:attrs||""});
+}
+function startTutorial(){
+  T = { step:0, sel:[], rolled:[], selDie:-1, dronePhase:0, flyPhase:0, recSel:[], bossSel:[], bossRolled:[], bossSelDie:-1, hp:5 };
+  tutStep0();
+}
+function bindTut(sel, fn){ document.querySelectorAll(sel).forEach(function(el){ el.addEventListener("click", function(){ fn(el); }); }); }
+
+/* Step 0 — hero intro */
+function tutStep0(){
+  T.step = 0;
+  setTut("Chào Sentinel tập sự! Đây là <b>thẻ nhân vật</b> của bạn trong ván mẫu này: <b>KAEL, Pike Master</b>. Mọi ván 20 Strong đều xoay quanh thẻ này và 20 xúc xắc. <b>👉 Bấm vào thẻ nhân vật để tiếp tục.</b>",
+    '<div style="max-width:330px;margin:0 auto;"><button type="button" class="hero-card pulse" id="tut-hero" style="cursor:pointer;">'
+    + '<div class="art"><img src="img-b.webp" alt="Chiến binh Kael"/></div><div class="body"><div class="cls">Pike Master</div><h3>KAEL</h3>'
+    + '<div class="stat-row"><span class="stat-chip"><span class="ic ic-heart">♥</span> Máu 5</span><span class="stat-chip"><span class="ic ic-flag">⚑</span> Chiến thuật 3</span><span class="stat-chip"><span class="ic ic-rec">↻</span> Hồi phục 2</span></div>'
+    + '<p>Kỹ năng: crit gây +1 sát thương khi đánh Boss.</p></div></button></div>');
+  bindTut("#tut-hero", function(){ tutStep1(); });
+  bindTut("#tut-board", function(){});
+}
+/* Step 1 — stat dice */
+function tutStep1(){
+  T.step = 1;
+  setTut("Trên thẻ nhân vật có <b>3 xúc xắc trắng</b> — chúng <b>không dùng để đổ</b>, chỉ để theo dõi chỉ số: <b style='color:#ff8a84'>♥ Máu 5</b> = sinh mạng, về 0 là thua · <b style='color:#8fc2f5'>⚑ Chiến thuật 3</b> = số lượt đổ xúc xắc trong mỗi giao tranh · <b style='color:#9fd68f'>↻ Hồi phục 2</b> = số xúc xắc kiệt sức lấy lại cuối mỗi vòng. <b>👉 Bấm vào hàng 3 xúc xắc trắng để tiếp tục.</b>",
+    '<div style="text-align:center;padding:16px 0;"><button type="button" id="tut-stats" class="pulse" style="background:var(--panel2);border:1px solid var(--gold);border-radius:10px;padding:16px 20px;display:inline-flex;gap:12px;">'
+    + statDieHTML("hp",5)+statDieHTML("strat",3)+statDieHTML("rec",2) + '</button>'
+    + '<p style="color:var(--muted);font-size:13.5px;">♥ Máu 5 &nbsp;·&nbsp; ⚑ Chiến thuật 3 &nbsp;·&nbsp; ↻ Hồi phục 2</p></div>');
+  bindTut("#tut-stats", function(){ tutStep2(); });
+}
+/* Step 2 — activation */
+function tutStep2(){
+  T.step = 2;
+  var a = makeEnemy(3); a.name="Bọ Gai Thép";
+  var b = {name:"Ấu Trùng Máu", lvl:1, maxhp:3, dmgTaken:0, dmg:1, eff:null, mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:2};
+  var c = {name:"Drone Lạc Bầy", lvl:1, maxhp:2, dmgTaken:0, dmg:1, eff:null, mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:4};
+  setTut("Mỗi vòng bắt đầu bằng bước <b>Kích hoạt</b>: trước mặt bạn là <b>3 chồng thẻ địch</b>, chỉ thấy thẻ trên cùng. Địch yếu nhất lúc này là <b>Ấu Trùng Máu</b> ở chồng giữa (chỉ 3 kim cương = 3 máu). <b>👉 Bấm vào thẻ Ấu Trùng Máu ở chồng giữa.</b>",
+    '<div class="stacks-row">'
+    + '<div class="stack">'+enemyCardHTML(a,{targetable:true,attrs:'data-tstack="0"'})+'<div class="stack-count">Chồng 1 · còn 7 thẻ</div></div>'
+    + '<div class="stack">'+enemyCardHTML(b,{targetable:true,attrs:'data-tstack="1"'})+'<div class="stack-count">Chồng 2 · còn 7 thẻ</div></div>'
+    + '<div class="stack">'+enemyCardHTML(c,{targetable:true,attrs:'data-tstack="2"'})+'<div class="stack-count">Chồng 3 · còn 7 thẻ</div></div></div>');
+  bindTut("[data-tstack]", function(el){
+    if(el.getAttribute("data-tstack")==="1"){ T.enemy = b; tutStep3(); }
+    else tutWrong("Chưa đúng — hãy chọn Ấu Trùng Máu ở chồng giữa (địch yếu nhất, 3 máu) cho trận đầu tiên.");
+  });
+}
+/* Step 3 — read enemy card */
+function tutStep3(){
+  T.step = 3;
+  setTut("Đọc thẻ địch nào: <b>hàng kim cương đỏ</b> = số sát thương cần để hạ nó (3). Số <b>💥 gây 1 sát thương</b> = nếu nó còn sống khi giao tranh kết thúc, bạn mất 1 Máu. Dòng <b>🎁 Thưởng</b> là quà khi hạ được nó. <b>👉 Bấm vào thẻ địch để bắt đầu giao tranh.</b>",
+    '<div style="max-width:430px;margin:0 auto;">'+tutEnemy(T.enemy,'id="tut-enemy" class="pulse"')+'</div>');
+  bindTut("#tut-enemy", function(){ tutStep4(); });
+}
+/* Step 4 — commit & roll */
+function tutStep4(){
+  T.step = 4; T.sel = [];
+  var pool = ["y","g","b","p","r"];
+  setTut("Giờ là pha <b>Chiến thuật</b>: chọn xúc xắc trong kho để <b>cam kết</b> vào trận. Ấu Trùng cần 3 sát thương — hãy chọn <b>2 viên bất kỳ</b> (gợi ý: Xanh dương + Xanh lá), rồi bấm <b>Đổ xúc xắc</b>. Nhớ: xúc xắc đã cam kết sẽ <b>kiệt sức</b> sau trận, dù trúng hay trượt!",
+    '<p class="sec-title">Kho xúc xắc mẫu — bấm để chọn</p><div class="pool-dice" id="tut-pool"></div>'
+    + '<div class="action-row"><button class="btn btn-gold" id="tut-roll" disabled>🎲 Đổ xúc xắc (chọn 2 viên)</button></div>');
+  renderTutPool(pool);
+  function renderTutPool(p){
+    $("tut-pool").innerHTML = p.map(function(c, i){
+      return tutDie(c, null, 'data-tdie="'+i+'" data-color="'+c+'"', T.sel.indexOf(i)>=0?"sel":"");
+    }).join("");
+    bindTut("[data-tdie]", function(el){
+      var i = parseInt(el.getAttribute("data-tdie"),10);
+      var ix = T.sel.indexOf(i);
+      if(ix>=0) T.sel.splice(ix,1); else if(T.sel.length<2) T.sel.push(i); else { tutWrong("Chỉ chọn 2 viên cho trận đầu này thôi — tiết kiệm là chìa khóa của 20 Strong!"); return; }
+      $("tut-roll").disabled = T.sel.length!==2;
+      $("tut-roll").textContent = "🎲 Đổ xúc xắc ("+T.sel.length+"/2 viên)";
+      renderTutPool(p);
+    });
+  }
+  bindTut("#tut-roll", function(){
+    if(T.sel.length!==2){ tutWrong("Chọn đủ 2 xúc xắc đã nhé!"); return; }
+    T.rolled = [ {color: $("tut-pool").querySelectorAll("[data-tdie]")[T.sel[0]].getAttribute("data-color"), face:"C", used:false},
+                 {color: $("tut-pool").querySelectorAll("[data-tdie]")[T.sel[1]].getAttribute("data-color"), face:"H", used:false} ];
+    tutStep5();
+  });
+}
+/* Step 5 — assign hits */
+function tutStep5(){
+  T.step = 5; T.selDie = -1;
+  setTut("Kết quả đổ: <b>✸ Crit = 2 sát thương</b> và <b>✦ Hit = 1 sát thương</b> — tổng đúng 3, đủ hạ Ấu Trùng! (Mặt ○ là trượt, không gây gì.) <b>👉 Bấm chọn 1 xúc xắc trúng, rồi bấm vào thẻ địch để gán sát thương. Làm đủ 2 lần.</b>",
+    '<p class="sec-title">Kết quả đổ</p><div class="rolled-zone" id="tut-rolled"></div>'
+    + '<div style="max-width:430px;margin:12px auto 0;">'+tutEnemy(T.enemy,'id="tut-enemy2"')+'</div>');
+  renderTutAssign();
+  function renderTutAssign(){
+    $("tut-rolled").innerHTML = T.rolled.map(function(r, i){
+      return tutDie(r.color, r.face, 'data-troll="'+i+'" '+(r.used||r.face==="M"?"disabled":""), (T.selDie===i?"sel":"")+(r.used?" used":""));
+    }).join("");
+    var wrap = $("tut-board").querySelector('[style*="max-width:430px"]');
+    if(wrap) wrap.innerHTML = tutEnemy(T.enemy,'id="tut-enemy2"');
+    bindTut("[data-troll]", function(el){
+      var i = parseInt(el.getAttribute("data-troll"),10);
+      if(T.rolled[i].used) return;
+      T.selDie = i; renderTutAssign();
+    });
+    bindTut("#tut-enemy2", function(){
+      if(T.selDie<0){ tutWrong("Chọn 1 xúc xắc trúng trước, rồi mới bấm vào địch để gán sát thương nhé!"); return; }
+      var r = T.rolled[T.selDie];
+      T.enemy.dmgTaken = Math.min(T.enemy.maxhp, T.enemy.dmgTaken + FACE_DMG[r.face]);
+      r.used = true; T.selDie = -1;
+      if(T.enemy.dmgTaken>=T.enemy.maxhp){ tutStep6(); return; }
+      setTut("Tốt! Đã gán "+FACE_DMG[r.face]+" sát thương. Còn 1 xúc xắc nữa — <b>👉 chọn xúc xắc còn lại rồi bấm vào địch.</b>", $("tut-board").innerHTML);
+      renderTutAssign();
+    });
+  }
+}
+/* Step 6 — reward */
+function tutStep6(){
+  T.step = 6;
+  setTut("☠ <b>Hạ gục Ấu Trùng Máu!</b> Khi hạ địch, bạn nhận <b>phần thưởng</b> in trên thẻ — lần này là hồi ngay 2 xúc xắc kiệt sức (2 viên vừa dùng quay về kho, như chưa từng kiệt sức). Phần thưởng trong ván thật còn có: +Máu, +Chiến thuật, +Hồi phục, vật phẩm… <b>👉 Bấm Nhận thưởng.</b>",
+    '<div style="text-align:center;padding:10px 0;"><div style="font-size:44px;">🎁</div>'
+    + '<p style="color:#9fd68f;font-weight:700;">Thưởng: hồi ngay 2 xúc xắc kiệt sức về kho</p>'
+    + '<div class="action-row" style="max-width:320px;margin:12px auto 0;"><button class="btn btn-gold" id="tut-claim">Nhận thưởng</button></div></div>');
+  bindTut("#tut-claim", function(){ tutStep7(); });
+}
+/* Step 7 — strategy reroll */
+function tutStep7(){
+  T.step = 7; T.sub = 0; T.sel = [];
+  T.drone = {name:"Drone Lạc Bầy", lvl:1, maxhp:2, dmgTaken:0, dmg:1, eff:null, mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:5};
+  setTut("Địch tiếp theo: <b>Drone Lạc Bầy</b> (2 máu). Lần này vận may không đứng về phía bạn… Hãy chọn <b>cả 2 viên Vàng</b> rồi bấm Đổ xúc xắc.",
+    '<div style="max-width:430px;margin:0 auto 12px;">'+tutEnemy(T.drone,'')+'</div>'
+    + '<p class="sec-title">Kho — chọn 2 viên Vàng</p><div class="pool-dice" id="tut-pool2"></div>'
+    + '<div class="action-row"><button class="btn btn-gold" id="tut-roll2" disabled>🎲 Đổ xúc xắc (0/2)</button></div>');
+  renderP();
+  function renderP(){
+    $("tut-pool2").innerHTML = ["y","y"].map(function(c, i){
+      return tutDie(c, null, 'data-td2="'+i+'"', T.sel.indexOf(i)>=0?"sel":"");
+    }).join("");
+    bindTut("[data-td2]", function(el){
+      var i = parseInt(el.getAttribute("data-td2"),10);
+      var ix = T.sel.indexOf(i);
+      if(ix>=0) T.sel.splice(ix,1); else T.sel.push(i);
+      $("tut-roll2").disabled = T.sel.length!==2;
+      $("tut-roll2").textContent = "🎲 Đổ xúc xắc ("+T.sel.length+"/2)";
+      renderP();
+    });
+  }
+  bindTut("#tut-roll2", function(){
+    if(T.sel.length!==2){ tutWrong("Chọn đủ 2 viên Vàng đã!"); return; }
+    T.dRolled = [{color:"y",face:"M",used:false},{color:"y",face:"M",used:false}];
+    tutStep7b();
+  });
+}
+function tutStep7b(){
+  setTut("Ôi — <b>cả 2 viên đều trượt (○)</b>! Xúc xắc Vàng chỉ trúng 2/6 mặt, đó là cái giá của đồ rẻ. Nhưng bạn còn <b>Chiến thuật</b>: mỗi giao tranh bạn có 3 lượt đổ, và được <b>đổ lại</b> trong lượt mới. <b>👉 Bấm nút Dùng 1 Chiến thuật — đổ lại 2 viên Vàng.</b>",
+    '<p class="sec-title">Kết quả đổ — toàn trượt!</p><div class="rolled-zone">'
+    + T.dRolled.map(function(r){ return '<span class="die y miss">○</span>'; }).join("")
+    + '</div><div class="action-row"><button class="btn btn-gold pulse" id="tut-reroll">⚑ Dùng 1 Chiến thuật — đổ lại</button></div>');
+  bindTut("#tut-reroll", function(){
+    T.dRolled = [{color:"y",face:"C",used:false},{color:"y",face:"M",used:false}];
+    tutStep7c();
+  });
+}
+function tutStep7c(){
+  T.selDie = -1;
+  setTut("Đổ lại ra <b>✸ Crit (2 sát thương)</b>! Đúng bằng máu của Drone. <b>👉 Bấm chọn xúc xắc crit, rồi bấm vào Drone để kết liễu nó.</b>",
+    '<p class="sec-title">Kết quả đổ lại</p><div class="rolled-zone" id="tut-rolled3"></div>'
+    + '<div style="max-width:430px;margin:12px auto 0;" id="tut-drone-wrap">'+tutEnemy(T.drone,'id="tut-drone"')+'</div>');
+  renderA();
+  function renderA(){
+    $("tut-rolled3").innerHTML = T.dRolled.map(function(r, i){
+      return tutDie(r.color, r.face, 'data-troll3="'+i+'" '+(r.used||r.face==="M"?"disabled":""), (T.selDie===i?"sel":"")+(r.used?" used":""));
+    }).join("");
+    $("tut-drone-wrap").innerHTML = tutEnemy(T.drone,'id="tut-drone"');
+    bindTut("[data-troll3]", function(el){ var i=parseInt(el.getAttribute("data-troll3"),10); if(!T.dRolled[i].used && T.dRolled[i].face!=="M"){ T.selDie=i; renderA(); } });
+    bindTut("#tut-drone", function(){
+      if(T.selDie<0){ tutWrong("Chọn xúc xắc crit ✸ trước, rồi bấm vào Drone nhé!"); return; }
+      var r = T.dRolled[T.selDie];
+      T.drone.dmgTaken = Math.min(T.drone.maxhp, T.drone.dmgTaken + FACE_DMG[r.face]);
+      r.used = true;
+      if(T.drone.dmgTaken>=T.drone.maxhp) tutStep8();
+      else renderA();
+    });
+  }
+}
+/* Step 8 — take damage */
+function tutStep8(){
+  T.step = 8;
+  T.fly = {name:"Ruồi Máu", lvl:1, maxhp:5, dmgTaken:1, dmg:2, eff:"volatile", mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:0};
+  setTut("Bài học đau đớn: con <b>Ruồi Máu</b> này có 5 máu. Bạn đã dồn được 1 sát thương nhưng <b>hết cả 3 lượt Chiến thuật</b> mà nó vẫn sống — và nó còn hiệu ứng <b>Dễ nổ</b>! Đến bước <b>Giải quyết</b>: địch còn sống đánh trả. <b>👉 Bấm Chịu đòn để xem chuyện gì xảy ra.</b>",
+    '<div style="max-width:430px;margin:0 auto;">'+tutEnemy(T.fly,'')+'</div>'
+    + '<p style="text-align:center;margin-top:10px;">Máu của bạn hiện tại: <b style="color:#ff8a84;">♥ '+T.hp+'</b> · Ruồi Máu gây 2 sát thương + 1 (Dễ nổ)</p>'
+    + '<div class="action-row" style="max-width:340px;margin:10px auto 0;"><button class="btn btn-red pulse" id="tut-takehit">💥 Chịu đòn &amp; kết thúc giao tranh</button></div>');
+  bindTut("#tut-takehit", function(){
+    T.hp -= 3;
+    tutStep8b();
+  });
+}
+function tutStep8b(){
+  setTut("Bạn mất <b>3 Máu</b> (2 của Ruồi + 1 Dễ nổ): ♥ 5 → <b style='color:#ff8a84'>♥ "+T.hp+"</b>. Đổi lại, Ruồi Máu <b>rút lui khỏi ván</b> — thua 1 giao tranh không phải tận thế, miễn là Máu chưa về 0. Đây là lý do đừng bao giờ cố đấm ăn xôi với địch quá cứng khi sắp hết lượt Chiến thuật. <b>👉 Bấm Tiếp tục để sang bước Dọn dẹp.</b>",
+    '<div style="text-align:center;padding:12px 0;"><span class="die stat" style="width:56px;height:56px;font-size:28px;"><span style="color:var(--heart)">♥</span><small style="font-size:14px;">'+T.hp+'</small></span>'
+    + '<p style="color:var(--muted);">Máu: 5 → '+T.hp+' &nbsp;·&nbsp; Ruồi Máu đã rút lui</p>'
+    + '<div class="action-row" style="max-width:300px;margin:10px auto 0;"><button class="btn btn-gold" id="tut-next8">Tiếp tục →</button></div></div>');
+  bindTut("#tut-next8", function(){ tutStep9(); });
+}
+/* Step 9 — recovery */
+function tutStep9(){
+  T.step = 9; T.recSel = [];
+  var exh = ["y","y","g","b","p"];
+  setTut("Cuối vòng là bước <b>Dọn dẹp — Hồi xúc xắc</b>: mọi xúc xắc đã cam kết đều nằm ở khu <b>Kiệt sức</b>. Chỉ số <b>↻ Hồi phục của Kael = 2</b>… khoan, trong ván mẫu này Hồi phục là 2 — nghĩa là chỉ được lấy lại <b>2 viên</b> về kho, số còn lại chờ vòng sau. <b>👉 Bấm chọn đúng 2 viên bất kỳ trong khu Kiệt sức.</b>",
+    '<p class="sec-title">Khu Kiệt sức — chọn 2 viên để hồi</p><div class="pool-dice" id="tut-exh"></div>'
+    + '<p style="color:var(--muted);font-size:13.5px;" id="tut-rec-count">Đã chọn: 0/2</p>');
+  renderE();
+  function renderE(){
+    $("tut-exh").innerHTML = exh.map(function(c, i){
+      return tutDie(c, null, 'data-texh="'+i+'"', T.recSel.indexOf(i)>=0?"sel":"");
+    }).join("");
+    bindTut("[data-texh]", function(el){
+      var i = parseInt(el.getAttribute("data-texh"),10);
+      var ix = T.recSel.indexOf(i);
+      if(ix>=0) T.recSel.splice(ix,1);
+      else if(T.recSel.length<2) T.recSel.push(i);
+      else { tutWrong("Hồi phục = 2 nên chỉ lấy lại được 2 viên thôi. Muốn lấy nhiều hơn, hãy săn phần thưởng +Hồi phục trong ván thật!"); return; }
+      var cc = $("tut-rec-count"); if(cc) cc.textContent = "Đã chọn: "+T.recSel.length+"/2";
+      if(T.recSel.length===2){ setTimeout(tutStep10, 450); return; }
+      renderE();
+    });
+  }
+}
+/* Step 10 — cleanup discard */
+function tutStep10(){
+  T.step = 10;
+  var mand = {name:"Chúa Bọ Chiến", lvl:3, maxhp:7, dmgTaken:0, dmg:3, eff:null, mand:true, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:3};
+  var n1 = {name:"Sâu Cát Đói", lvl:1, maxhp:3, dmgTaken:0, dmg:2, eff:null, mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:1};
+  var n2 = {name:"Ong Plasma", lvl:2, maxhp:4, dmgTaken:0, dmg:2, eff:"summon", mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:5};
+  setTut("Một nửa còn lại của bước Dọn dẹp (chỉ khi <b>thắng</b> giao tranh): bạn phải <b>loại bỏ thẻ trên cùng của 1 chồng</b> — cách đào xuống đáy chồng để mở Endgame. Nhưng <b>không được loại địch BẮT BUỘC</b> (viền đỏ). <b>👉 Bấm loại bỏ 1 thẻ thường (chồng 2 hoặc 3).</b>",
+    '<div class="stacks-row">'
+    + '<div class="stack">'+enemyCardHTML(mand,{targetable:true,attrs:'data-td10="0"'})+'<div class="stack-count">Chồng 1</div></div>'
+    + '<div class="stack">'+enemyCardHTML(n1,{targetable:true,attrs:'data-td10="1"'})+'<div class="stack-count">Chồng 2</div></div>'
+    + '<div class="stack">'+enemyCardHTML(n2,{targetable:true,attrs:'data-td10="2"'})+'<div class="stack-count">Chồng 3</div></div></div>');
+  bindTut("[data-td10]", function(el){
+    if(el.getAttribute("data-td10")==="0"){ tutWrong("Đó là địch BẮT BUỘC — không được loại bỏ nó bằng bước dọn dẹp. Nó sẽ phải được đánh thật!"); return; }
+    tutStep11();
+  });
+}
+/* Step 11 — boss sample */
+function tutStep11(){
+  T.step = 11; T.bossSel = []; T.bossSelDie = -1; T.bossRolled = [];
+  T.boss = {name:"TYRANT SỪNG ĐỎ (mẫu)", lvl:4, maxhp:6, dmgTaken:0, dmg:3, eff:"armor", mand:false, rew:null, rewText:"", isBoss:true, armorUsed:false, artSeed:1};
+  setTut("Phần cuối: <b>đấu Boss mẫu!</b> Trong ván thật, Boss chỉ xuất hiện khi bạn dọn sạch 1 chồng địch — và Boss thật có 12–16 máu kèm tùy tùng. Con Boss mẫu này bị rút xuống <b>6 máu</b> để bạn tập. Chọn <b>4 viên: Đỏ, Tím, Xanh dương, Xanh lá</b> rồi bấm Đổ. (Viên Đỏ không bao giờ trượt — để dành cho Boss là chuẩn bài!)",
+    '<div style="max-width:430px;margin:0 auto 12px;" id="tut-boss-wrap">'+tutEnemy(T.boss,'')+'</div>'
+    + '<p class="sec-title">Kho — chọn 4 viên</p><div class="pool-dice" id="tut-bpool"></div>'
+    + '<div class="action-row"><button class="btn btn-gold" id="tut-broll" disabled>🎲 Đổ xúc xắc (0/4)</button></div><div id="tut-brolled"></div>');
+  renderBP();
+  function renderBP(){
+    var pool = ["r","p","b","g"];
+    $("tut-bpool").innerHTML = pool.map(function(c, i){
+      return tutDie(c, null, 'data-tbd="'+i+'" data-bc="'+c+'"', T.bossSel.indexOf(i)>=0?"sel":"");
+    }).join("");
+    bindTut("[data-tbd]", function(el){
+      var i = parseInt(el.getAttribute("data-tbd"),10);
+      var ix = T.bossSel.indexOf(i);
+      if(ix>=0) T.bossSel.splice(ix,1); else T.bossSel.push(i);
+      $("tut-broll").disabled = T.bossSel.length!==4;
+      $("tut-broll").textContent = "🎲 Đổ xúc xắc ("+T.bossSel.length+"/4)";
+      renderBP();
+    });
+  }
+  bindTut("#tut-broll", function(){
+    if(T.bossSel.length!==4){ tutWrong("Chọn đủ 4 viên đã nhé!"); return; }
+    var faces = ["C","H","C","H"];
+    T.bossRolled = T.bossSel.map(function(ix, k){
+      var c = ["r","p","b","g"][ix];
+      return {color:c, face:faces[k], used:false};
+    });
+    tutStep11b();
+  });
+}
+function tutStep11b(){
+  setTut("Kết quả: ✸ crit (2) + ✦ hit (1) + ✸ crit (2) + ✦ hit (1) = <b>6 sát thương</b> — vừa đủ hạ Boss mẫu! Lưu ý Boss có <b>Giáp cứng</b>: hit thường đầu tiên sẽ bị chặn… nhưng nếu mở màn bằng <b>crit</b> thì không sao. <b>👉 Gán lần lượt: chọn xúc xắc rồi bấm vào Boss, gán crit trước nhé.</b>",
+    '<p class="sec-title">Kết quả đổ Boss</p><div class="rolled-zone" id="tut-brolled2"></div>'
+    + '<div style="max-width:430px;margin:12px auto 0;" id="tut-boss-wrap2">'+tutEnemy(T.boss,'id="tut-boss2"')+'</div>');
+  renderBA();
+  function renderBA(){
+    $("tut-brolled2").innerHTML = T.bossRolled.map(function(r, i){
+      return tutDie(r.color, r.face, 'data-tbr="'+i+'" '+(r.used?"disabled":""), (T.bossSelDie===i?"sel":"")+(r.used?" used":""));
+    }).join("");
+    $("tut-boss-wrap2").innerHTML = tutEnemy(T.boss,'id="tut-boss2"');
+    bindTut("[data-tbr]", function(el){ var i=parseInt(el.getAttribute("data-tbr"),10); if(!T.bossRolled[i].used){ T.bossSelDie=i; renderBA(); } });
+    bindTut("#tut-boss2", function(){
+      if(T.bossSelDie<0){ tutWrong("Chọn 1 xúc xắc trúng trước, rồi bấm vào Boss để gán nhé!"); return; }
+      var r = T.bossRolled[T.bossSelDie];
+      if(T.boss.eff==="armor" && !T.boss.armorUsed && r.face==="H"){
+        T.boss.armorUsed = true; r.used = true; T.bossSelDie = -1;
+        setTut("🛡 <b>Giáp cứng chặn hit thường đầu tiên!</b> May là mới mất 1 sát thương. Hãy gán nốt các xúc xắc còn lại — tổng còn lại vẫn đủ hạ Boss (2+2+1 = 5… cộng phần đã tính: cứ gán hết đi!).", $("tut-board").innerHTML);
+        renderBA(); return;
+      }
+      T.boss.dmgTaken = Math.min(T.boss.maxhp, T.boss.dmgTaken + FACE_DMG[r.face] + (r.face==="C"?1:0));
+      /* Kael ability: crit +1 vs boss — capped by remaining scripted total; ensure exact finish */
+      if(T.boss.dmgTaken > T.boss.maxhp) T.boss.dmgTaken = T.boss.maxhp;
+      r.used = true; T.bossSelDie = -1;
+      if(T.boss.dmgTaken>=T.boss.maxhp){ tutStep12(); return; }
+      renderBA();
+    });
+  }
+}
+/* Step 12 — finish */
+function tutStep12(){
+  T.step = 12; tutProgress();
+  $("tut-progress").innerHTML = Array.from({length:TUT_STEPS}, function(){ return '<i class="done"></i>'; }).join("");
+  setTut("🎉 <b>Boss mẫu gục ngã — bạn đã học xong toàn bộ vòng lặp của 20 Strong!</b> Tóm lại: <b>Kích hoạt → Cam kết &amp; đổ xúc xắc → Gán hit → (thua thì chịu đòn) → Dọn dẹp &amp; hồi xúc xắc</b>, lặp lại tới khi dọn sạch 1 chồng và hạ Boss thật. Nhớ kỹ 3 điều: đừng xả xúc xắc mạnh vào địch yếu, giữ viên Đỏ cho Boss, và để mắt tới Máu. Chúc may mắn, Sentinel!",
+    '<div style="text-align:center;padding:8px 0;">'
+    + '<div class="action-row" style="max-width:420px;margin:0 auto;"><button class="btn btn-gold" id="tut-to-game">▶ Vào ván thật ngay</button><button class="btn" id="tut-again">↻ Học lại Tutorial</button></div>'
+    + '<p style="color:var(--muted);font-size:13.5px;margin-top:10px;">Trong ván thật bạn được chọn 1 trong 3 chiến binh, đấu với bộ địch đầy đủ và 1 trong 4 Boss ngẫu nhiên.</p></div>');
+  bindTut("#tut-to-game", function(){ showScreen("heroes"); });
+  bindTut("#tut-again", function(){ startTutorial(); });
+}
+</script>
+</body>
+</html>
