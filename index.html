@@ -290,7 +290,7 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:22px 10px 6
       <ol>
         <li><b>Chọn 1 chiến binh</b> — 3 chỉ số Máu / Chiến thuật / Hồi phục được đặt theo số in trên thẻ.</li>
         <li><b>Kho xúc xắc:</b> đủ 17 xúc xắc chiến đấu (4 vàng, 4 xanh lá, 4 xanh dương, 4 tím, 1 đỏ) nằm trong kho, sẵn sàng dùng.</li>
-        <li><b>Chồng địch:</b> bộ thẻ địch được xáo và chia thành <b>3 chồng úp mặt</b> (bản web: 7 thẻ/chồng), chỉ thẻ trên cùng của mỗi chồng được nhìn thấy.</li>
+        <li><b>Chồng địch:</b> bộ 45 thẻ địch được xáo và chia thành <b>3 chồng ngửa mặt, mỗi chồng 15 thẻ</b> — chỉ thẻ trên cùng của mỗi chồng được nhìn thấy.</li>
         <li><b>Boss:</b> 1 trong 4 Boss được chọn ngẫu nhiên và úp kín — bạn chỉ biết mặt nó khi Endgame bắt đầu.</li>
       </ol>
     </div>
@@ -316,7 +316,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:22px 10px 6
       <p>Nếu hết lượt Chiến thuật mà vẫn còn địch sống: cộng toàn bộ <b>sát thương (số cạnh biểu tượng khiên vỡ ở góc thẻ)</b> của các địch còn sống và trừ thẳng vào <b>Máu</b> của bạn. Sau đó các địch đó rút lui (bị loại khỏi ván). Địch <b>Dễ nổ</b> còn sống sẽ gây thêm +1 sát thương.</p>
       <h4>④ Dọn dẹp &amp; hồi xúc xắc</h4>
       <ul>
-        <li><b>Nếu thắng giao tranh:</b> nhận phần thưởng in trên (các) thẻ địch đã hạ (tăng chỉ số, hồi máu, vật phẩm…), rồi <b>bắt buộc loại bỏ thẻ trên cùng của 1 chồng bất kỳ</b> (không được loại địch Bắt buộc) — đây là cách bạn "đào" xuống đáy chồng để mở Endgame nhanh hơn, nhưng cũng là bỏ qua phần thưởng của thẻ bị loại.</li>
+        <li><b>Nhận thưởng:</b> mọi địch bạn đã hạ trong giao tranh đều cho phần thưởng in trên thẻ (tăng chỉ số, hồi máu, vật phẩm…) — kể cả khi vẫn còn địch khác sống sót và đánh trả bạn ở bước ③.</li>
+        <li><b>Đào chồng — diễn ra MỌI vòng, thắng hay thua:</b> sau bước Giải quyết, <b>bắt buộc loại bỏ thẻ trên cùng của 1 chồng bất kỳ</b> (không được loại địch Bắt buộc; nếu cả 3 thẻ trên cùng đều là địch Bắt buộc thì bỏ qua bước này) — đây là cách bạn "đào" xuống đáy chồng để mở Endgame nhanh hơn, nhưng cũng là bỏ qua phần thưởng của thẻ bị loại.</li>
         <li><b>Hồi xúc xắc:</b> chọn tối đa số xúc xắc bằng chỉ số <b>Hồi phục</b> từ khu Kiệt sức đưa về kho. Ưu tiên hồi xúc xắc mạnh nếu sắp gặp địch cứng.</li>
         <li>Sang vòng mới, quay lại bước ①.</li>
       </ul>
@@ -342,7 +343,8 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:22px 10px 6
       <h3>6. Đấu Boss — Endgame</h3>
       <ul>
         <li>Ngay khi <b>một chồng địch trống</b>, nút <b>"Đấu BOSS"</b> xuất hiện ở bước Kích hoạt: bạn được quyền lao vào Endgame bất cứ vòng nào sau đó. Nếu cả 3 chồng cùng trống, bạn <b>bị buộc</b> phải đấu Boss.</li>
-        <li>Boss lộ diện kèm <b>đám tùy tùng</b> (địch lôi từ các chồng còn lại). Boss có nhiều máu (12–16) và đánh rất đau.</li>
+        <li>Boss lộ diện kèm <b>đám tùy tùng</b> (địch lôi từ các chồng còn lại, ưu tiên địch Bắt buộc đang nằm trên cùng các chồng). Boss có nhiều máu (12–16) và đánh rất đau.</li>
+        <li>Trong Endgame, địch tùy tùng <b>chưa bị hạ cũng ở lại</b> khu giao tranh qua các vòng sau — không rút lui như địch thường.</li>
         <li>Khác địch thường: <b>Boss không rút lui</b>. Nếu chưa hạ được sau 1 vòng, bạn chịu đòn rồi vòng sau đánh tiếp với lượng máu Boss còn lại — nhưng xúc xắc của bạn thì cứ vơi dần.</li>
         <li><b>Hạ Boss là THẮNG ngay</b>, kể cả tùy tùng còn sống. Ngược lại Máu về 0 ở bất kỳ đâu là thua.</li>
       </ul>
@@ -584,11 +586,10 @@ function log(msg, cls){
 }
 function startGame(hero){
   var deck = [];
-  ENEMY_TYPES.forEach(function(_, i){ deck.push(i); });
-  deck = shuffle(deck.concat(shuffle([0,1,2,3,4,5,6,7,8,9])));
-  while(deck.length < 21) deck.push(Math.floor(Math.random()*ENEMY_TYPES.length));
-  deck = deck.slice(0,21);
-  var stacks = [deck.slice(0,7).map(makeEnemy), deck.slice(7,14).map(makeEnemy), deck.slice(14,21).map(makeEnemy)];
+  for(var rep=0; rep<3; rep++){ ENEMY_TYPES.forEach(function(_, i){ deck.push(i); }); }
+  deck.push(0, 1, 4);
+  deck = shuffle(deck).slice(0,45);
+  var stacks = [deck.slice(0,15).map(makeEnemy), deck.slice(15,30).map(makeEnemy), deck.slice(30,45).map(makeEnemy)];
   var bossT = BOSSES[Math.floor(Math.random()*BOSSES.length)];
   G = {
     hero: hero, hp: hero.hp, hpMax: hero.hp, strat: hero.strat, rec: hero.rec,
@@ -622,7 +623,7 @@ function hintForPhase(){
     case "resolve":
       return '<span class="step-tag">Bước 3 · Giải quyết</span>Hết lượt Chiến thuật mà địch còn sống — bấm nút bên dưới để <b>chịu đòn</b>: bạn mất Máu bằng tổng sát thương của địch còn sống, chúng sẽ rút lui.';
     case "discard":
-      return '<span class="step-tag">Bước 4 · Dọn dẹp</span>Thắng giao tranh! Giờ <b>bấm vào thẻ trên cùng của 1 chồng</b> để loại bỏ nó khỏi ván (đào xuống đáy chồng, mở đường tới Boss). Không được loại địch BẮT BUỘC.';
+      return '<span class="step-tag">Bước 4 · Dọn dẹp</span>'+(G._discardWin ? 'Thắng giao tranh! ' : 'Giao tranh đã kết thúc. ')+'Bước dọn dẹp diễn ra <b>mỗi vòng</b>: <b>bấm vào thẻ trên cùng của 1 chồng</b> để loại bỏ nó khỏi ván (đào xuống đáy chồng, mở đường tới Boss). Không được loại địch BẮT BUỘC.';
     case "recover":
       return '<span class="step-tag">Bước 4 · Hồi xúc xắc</span><b>Bây giờ:</b> bấm chọn tối đa <b>'+G.rec+'</b> xúc xắc kiệt sức để đưa về kho (còn chọn: <b>'+G.recoverLeft+'</b>), rồi bấm Xác nhận. Ưu tiên xúc xắc tím/đỏ nếu sắp đánh địch cứng.';
     case "bosscommit":
@@ -906,10 +907,22 @@ function doResolve(){
   G.committed = []; G.rolled = [];
   G.hp -= dmg;
   log("💥 Địch còn sống đánh trả: bạn mất "+dmg+" Máu (còn "+Math.max(0,G.hp)+").", "bad");
+  if(G.hp<=0){ G.active = []; loseGame(); return; }
+  /* Resolve: rewards from every enemy defeated this engagement still count */
+  G.active.forEach(function(e){
+    if(e.dmgTaken>=e.maxhp && e.rew && !e.isBoss) applyReward(e.rew, e.name);
+  });
+  if(G.endgame){
+    /* Endgame: undefeated enemies (boss + entourage) stay active into the next round */
+    G.active = G.active.filter(function(e){ return e.dmgTaken < e.maxhp; });
+    startRecoverPhase(true); return;
+  }
   G.active = [];
-  if(G.hp<=0){ loseGame(); return; }
-  if(G.endgame){ G.round++; G.phase="bosscommit"; G.stratLeft = G.strat; G.selectedCommit={}; startRecoverPhase(true); return; }
-  startRecoverPhase();
+  /* Cleanup happens every round, win or lose: discard 1 non-mandatory top card if possible */
+  var anyCards = G.stacks.some(function(s){ return s.length; });
+  var canDiscard = G.stacks.some(function(s){ return s.length && !s[0].mand; });
+  if(anyCards && canDiscard){ G._discardWin = false; G.phase = "discard"; renderGame(); }
+  else startRecoverPhase();
 }
 function claimRewards(){
   G.exhausted = G.exhausted.concat(G.committed);
@@ -922,7 +935,7 @@ function claimRewards(){
   /* cleanup discard if any stack has cards */
   var canDiscard = G.stacks.some(function(s){ return s.length && !s[0].mand; }) ;
   var anyCards = G.stacks.some(function(s){ return s.length; });
-  if(anyCards && canDiscard){ G.phase = "discard"; renderGame(); }
+  if(anyCards && canDiscard){ G._discardWin = true; G.phase = "discard"; renderGame(); }
   else startRecoverPhase();
 }
 function applyReward(r, fromName){
@@ -977,7 +990,9 @@ function finishRound(fromBoss){
   if(G.endgame){
     var bossAlive = G.boss && G.boss.dmgTaken < G.boss.maxhp;
     if(bossAlive){
-      G.active = [G.boss].concat(G.active.filter(function(e){return !e.isBoss && e.dmgTaken<e.maxhp;}));
+      if(G.active.indexOf(G.boss) < 0) G.active.unshift(G.boss);
+      G.active = G.active.filter(function(e){ return e.dmgTaken < e.maxhp; });
+      G.round++;
       G.phase = "bosscommit"; G.stratLeft = G.strat; G.selectedCommit = {};
       log("👹 Vòng mới — Boss vẫn còn "+(G.boss.maxhp-G.boss.dmgTaken)+" máu.", "bad");
       renderGame(); return;
@@ -995,6 +1010,14 @@ function startEndgame(){
   G.active = [G.boss];
   log("👹 ENDGAME! Boss lộ diện: "+bt.name+" — "+bt.hp+" máu, gây "+bt.dmg+" sát thương.", "gold");
   var pulled = 0;
+  /* Entourage: mandatory enemies on top of stacks are activated first */
+  var guard = 0;
+  while(pulled<bt.ent && guard++<60){
+    var siM = -1;
+    for(var a=0; a<G.stacks.length; a++){ if(G.stacks[a].length && G.stacks[a][0].mand){ siM = a; break; } }
+    if(siM<0) break;
+    G.active.push(G.stacks[siM].shift()); pulled++;
+  }
   for(var si=0; si<G.stacks.length && pulled<bt.ent; si++){
     while(G.stacks[si].length && pulled<bt.ent){ G.active.push(G.stacks[si].shift()); pulled++; }
   }
@@ -1085,9 +1108,9 @@ function tutStep2(){
   var c = {name:"Drone Lạc Bầy", lvl:1, maxhp:2, dmgTaken:0, dmg:1, eff:null, mand:false, rew:null, rewText:"", isBoss:false, armorUsed:false, artSeed:4};
   setTut("Mỗi vòng bắt đầu bằng bước <b>Kích hoạt</b>: trước mặt bạn là <b>3 chồng thẻ địch</b>, chỉ thấy thẻ trên cùng. Địch yếu nhất lúc này là <b>Ấu Trùng Máu</b> ở chồng giữa (chỉ 3 kim cương = 3 máu). <b>👉 Bấm vào thẻ Ấu Trùng Máu ở chồng giữa.</b>",
     '<div class="stacks-row">'
-    + '<div class="stack">'+enemyCardHTML(a,{targetable:true,attrs:'data-tstack="0"'})+'<div class="stack-count">Chồng 1 · còn 7 thẻ</div></div>'
-    + '<div class="stack">'+enemyCardHTML(b,{targetable:true,attrs:'data-tstack="1"'})+'<div class="stack-count">Chồng 2 · còn 7 thẻ</div></div>'
-    + '<div class="stack">'+enemyCardHTML(c,{targetable:true,attrs:'data-tstack="2"'})+'<div class="stack-count">Chồng 3 · còn 7 thẻ</div></div></div>');
+    + '<div class="stack">'+enemyCardHTML(a,{targetable:true,attrs:'data-tstack="0"'})+'<div class="stack-count">Chồng 1 · còn 15 thẻ</div></div>'
+    + '<div class="stack">'+enemyCardHTML(b,{targetable:true,attrs:'data-tstack="1"'})+'<div class="stack-count">Chồng 2 · còn 15 thẻ</div></div>'
+    + '<div class="stack">'+enemyCardHTML(c,{targetable:true,attrs:'data-tstack="2"'})+'<div class="stack-count">Chồng 3 · còn 15 thẻ</div></div></div>');
   bindTut("[data-tstack]", function(el){
     if(el.getAttribute("data-tstack")==="1"){ T.enemy = b; tutStep3(); }
     else tutWrong("Chưa đúng — hãy chọn Ấu Trùng Máu ở chồng giữa (địch yếu nhất, 3 máu) cho trận đầu tiên.");
